@@ -1,0 +1,41 @@
+{
+  "name": "Rodrigo Santos da Silva",
+  "headline": {
+    "en": "PhD student — Computer Science",
+    "pt": "Doutorando — Ciência da Computação"
+  },
+  "affiliation": {
+    "en": "",
+    "pt": ""
+  },
+  "location": {
+    "en": "Brazil",
+    "pt": "Brasil"
+  },
+  "email": "rodrigosnt3@gmail.com",
+  "avatar": "avatar.jpg",
+  "cv": "",
+  "bio": {
+    "en": [
+      "Replace this paragraph with a short introduction: what you research, the problems you care about, and the methods you use.",
+      "A second paragraph can cover your current position, collaborations, and what you are looking for."
+    ],
+    "pt": [
+      "Substitua este parágrafo por uma introdução curta: o que você pesquisa, os problemas que te interessam e os métodos que usa.",
+      "Um segundo parágrafo pode cobrir sua posição atual, colaborações e o que você procura."
+    ]
+  },
+  "interests": {
+    "en": ["Reinforcement Learning", "Autonomous Driving", "Software Engineering"],
+    "pt": ["Aprendizado por Reforço", "Direção Autônoma", "Engenharia de Software"]
+  },
+  "links": {
+    "scholar": "",
+    "lattes": "",
+    "researchgate": "",
+    "linkedin": "",
+    "github": "https://github.com/Raksantos",
+    "orcid": "",
+    "email": "mailto:rodrigosnt3@gmail.com"
+  }
+}

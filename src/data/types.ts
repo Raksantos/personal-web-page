@@ -1,0 +1,64 @@
+export type Lang = 'en' | 'pt';
+
+/** Prose that exists in both languages. */
+export type I18nText = Record<Lang, string>;
+export type I18nList = Record<Lang, string[]>;
+
+export interface Profile {
+  name: string;
+  headline: I18nText;
+  affiliation: I18nText;
+  location: I18nText;
+  email: string;
+  avatar: string;
+  cv: string;
+  bio: I18nList;
+  interests: I18nList;
+  links: Record<string, string>;
+}
+
+export type PublicationType = 'journal' | 'conference' | 'preprint' | 'chapter' | 'thesis' | 'other';
+
+export interface Publication {
+  id: string;
+  title: string;
+  authors: string[];
+  year: number;
+  venue: string;
+  type: PublicationType;
+  doi: string;
+  url: string;
+  featured?: boolean;
+  citations?: number | null;
+  abstract?: I18nText;
+  /** manual | lattes | scholar — which pipeline last wrote this entry. */
+  source: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  year: number;
+  tags: string[];
+  repo: string;
+  url: string;
+  featured?: boolean;
+  description: I18nText;
+}
+
+export interface Metrics {
+  source: string;
+  updatedAt: string | null;
+  citations: number | null;
+  citations5y: number | null;
+  hIndex: number | null;
+  i10Index: number | null;
+}
+
+export interface Education {
+  degree: I18nText;
+  institution: string;
+  start: number | null;
+  end: number | null;
+  source: string;
+}

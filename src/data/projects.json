@@ -1,0 +1,15 @@
+[
+  {
+    "id": "research-gap-detection",
+    "title": "Research Gap Detection",
+    "year": 2025,
+    "tags": ["NLP", "LLM", "Python"],
+    "repo": "https://github.com/Raksantos/research-gap-detection",
+    "url": "",
+    "featured": true,
+    "description": {
+      "en": "Short description of what the project does and why it exists.",
+      "pt": "Descrição curta do que o projeto faz e por que ele existe."
+    }
+  }
+]

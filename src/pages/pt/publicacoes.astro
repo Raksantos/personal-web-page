@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PublicationsView from '../../components/views/PublicationsView.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Base title={t('pub.title')}>
+  <PublicationsView />
+</Base>

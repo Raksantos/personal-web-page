@@ -1,0 +1,24 @@
+{
+  "name": "personal-web-page",
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "refresh:lattes": "node scripts/parse-lattes.mjs",
+    "refresh:scholar": "python3 scripts/fetch_scholar.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.2.6",
+    "fast-xml-parser": "^5.0.0"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

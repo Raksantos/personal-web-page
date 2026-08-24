@@ -1,0 +1,95 @@
+# Personal web page
+
+Bilingual (EN/PT) academic site for Rodrigo Santos da Silva, built with [Astro](https://astro.build) and deployed to GitHub Pages.
+
+Live: https://raksantos.github.io/personal-web-page
+
+## Local development
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/personal-web-page
+npm run build    # static output in dist/
+npm run preview
+```
+
+## Where the content lives
+
+Everything the site renders comes from `src/data/`. Pages never fetch anything at
+runtime — no external service is contacted when a visitor loads the page.
+
+| File | What it holds | Who writes it |
+|---|---|---|
+| `profile.json` | Name, headline, bio, interests, profile links | You |
+| `publications.json` | Publication list | Lattes + Scholar scripts, plus hand edits |
+| `projects.json` | Project cards | You |
+| `education.json` | Degrees | Lattes script |
+| `metrics.json` | Citations, h-index, i10 | Scholar script |
+
+Prose fields are bilingual objects: `{ "en": "...", "pt": "..." }`. Structural
+fields (year, DOI, venue, authors) are single-valued. `src/data/types.ts` documents
+the full shape.
+
+### Getting started checklist
+
+1. Fill `links` in `src/data/profile.json` (Scholar, Lattes, ResearchGate, LinkedIn, ORCID).
+2. Rewrite `bio`, `headline`, `affiliation` and `interests` in both languages.
+3. Drop a photo at `public/avatar.jpg` (any name works — set `avatar` in `profile.json`;
+   if the file is missing the site falls back to your initials).
+4. Optional: drop a CV PDF in `public/` and set `cv` in `profile.json`.
+5. Import your publications (below).
+
+## Importing data
+
+### Lattes — `npm run refresh:lattes`
+
+1. Open your Lattes CV at lattes.cnpq.br
+2. **Exportar → Exportar CV para XML** → download the `.zip`
+3. Unzip it and put `curriculo.xml` at `src/data/lattes/curriculo.xml`
+4. `npm run refresh:lattes`
+
+This fills `publications.json` (journal articles, conference papers, book chapters)
+and `education.json`. Entries are merged by normalized title, so anything you wrote
+by hand — abstract translations, `featured: true`, custom URLs — survives a re-import.
+The XML is ISO-8859-1; the script decodes it explicitly so accents come out right.
+
+### Google Scholar — `npm run refresh:scholar`
+
+```bash
+pip install scholarly
+npm run refresh:scholar
+```
+
+Updates `metrics.json` (citations, h-index, i10) and adds citation counts to
+publications. **Run it locally, from your own IP.** Scholar has no public API and
+blocks datacenter ranges, which is why this is not in the CI workflow — a GitHub
+Actions runner will get rate-limited or CAPTCHA'd. Commit the regenerated JSON.
+
+### ResearchGate and LinkedIn
+
+Neither offers a usable API (ResearchGate is Cloudflare-fronted; LinkedIn requires
+partner approval, and scraping breaks their ToS). They are rendered as outbound
+links from `profile.json` — write the corresponding summary text into `bio` by hand.
+
+### Adding something manually
+
+Add an object to `publications.json` or `projects.json` with `"source": "manual"`.
+The import scripts never overwrite the bibliographic fields of a `manual` entry.
+
+## Deployment
+
+Push to `main` — `.github/workflows/deploy.yml` builds and publishes.
+
+**One-time setup:** repo **Settings → Pages → Build and deployment → Source = "GitHub Actions"**.
+
+The site is served from a subpath (`/personal-web-page`), so `base` is set in
+`astro.config.mjs` and every internal link goes through the `withBase()` /
+`pathFor()` helpers in `src/i18n/ui.ts`. Never hand-write an absolute `/foo` href —
+it works locally and 404s in production.
+
+## Adding a page
+
+1. Add a segment pair to `routes` in `src/i18n/ui.ts` (and to `navOrder` for the nav).
+2. Add the labels to both `ui.en` and `ui.pt`.
+3. Create the view in `src/components/views/` and two thin route files:
+   `src/pages/<slug>.astro` and `src/pages/pt/<slug-pt>.astro`.

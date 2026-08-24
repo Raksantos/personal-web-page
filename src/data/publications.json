@@ -1,0 +1,18 @@
+[
+  {
+    "id": "placeholder-2025-example",
+    "title": "Example publication title goes here",
+    "authors": ["Silva, R. S.", "Coauthor, A."],
+    "year": 2025,
+    "venue": "Proceedings of Some Conference",
+    "type": "conference",
+    "doi": "",
+    "url": "",
+    "featured": true,
+    "abstract": {
+      "en": "One or two sentences summarising the contribution.",
+      "pt": "Uma ou duas frases resumindo a contribuição."
+    },
+    "source": "manual"
+  }
+]

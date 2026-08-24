@@ -1,0 +1,85 @@
+---
+import metrics from '../data/metrics.json';
+import profile from '../data/profile.json';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const items = [
+  { label: t('metrics.citations'), value: metrics.citations },
+  { label: t('metrics.hindex'), value: metrics.hIndex },
+  { label: t('metrics.i10'), value: metrics.i10Index },
+].filter((item) => typeof item.value === 'number');
+
+const updated = metrics.updatedAt
+  ? new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', { dateStyle: 'medium' }).format(
+      new Date(metrics.updatedAt),
+    )
+  : null;
+---
+
+{
+  items.length > 0 && (
+    <section class="section metrics">
+      <div class="section-head">
+        <h2>{t('metrics.title')}</h2>
+        {updated && (
+          <p class="muted small">
+            {t('metrics.updated')} {updated}
+          </p>
+        )}
+      </div>
+      <ul>
+        {items.map((item) => (
+          <li class="card">
+            <span class="value">{item.value}</span>
+            <span class="label">{item.label}</span>
+          </li>
+        ))}
+      </ul>
+      {profile.links.scholar && (
+        <p class="small">
+          <a href={profile.links.scholar} target="_blank" rel="noopener">
+            Google Scholar →
+          </a>
+        </p>
+      )}
+    </section>
+  )
+}
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+
+  li {
+    text-align: center;
+  }
+
+  .value {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    line-height: 1.1;
+  }
+
+  .label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--fg-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .small {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import profile from '../data/profile.json';
+
+// Only render the profiles that actually have a URL filled in.
+const labels: Record<string, string> = {
+  scholar: 'Google Scholar',
+  lattes: 'Lattes',
+  researchgate: 'ResearchGate',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  orcid: 'ORCID',
+  email: 'Email',
+};
+
+const entries = Object.entries(labels)
+  .map(([key, label]) => [label, (profile.links as Record<string, string>)[key]] as const)
+  .filter(([, href]) => Boolean(href));
+---
+
+{
+  entries.length > 0 && (
+    <ul class="link-row">
+      {entries.map(([label, href]) => (
+        <li>
+          <a class="pill" href={href} rel="me noopener" target={href.startsWith('mailto:') ? undefined : '_blank'}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

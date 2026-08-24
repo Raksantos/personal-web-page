@@ -1,0 +1,116 @@
+---
+import type { Lang, Publication } from '../data/types';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  publications: Publication[];
+  /** Group entries under a year heading (used on the full listing). */
+  grouped?: boolean;
+  showAbstract?: boolean;
+}
+
+const { publications, grouped = false, showAbstract = false } = Astro.props;
+const lang: Lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const sorted = [...publications].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+
+const groups = grouped
+  ? [...new Set(sorted.map((p) => p.year))].map((year) => ({
+      year,
+      items: sorted.filter((p) => p.year === year),
+    }))
+  : [{ year: null, items: sorted }];
+
+function primaryLink(pub: Publication): string {
+  if (pub.doi) return pub.doi.startsWith('http') ? pub.doi : `https://doi.org/${pub.doi}`;
+  return pub.url;
+}
+---
+
+{sorted.length === 0 && <p class="muted">{t('pub.empty')}</p>}
+
+{
+  groups.map((group) => (
+    <div class="group">
+      {group.year !== null && <h3 class="year">{group.year}</h3>}
+      <ol class="list">
+        {group.items.map((pub) => (
+          <li class="pub" data-type={pub.type}>
+            <p class="title">
+              {primaryLink(pub) ? (
+                <a href={primaryLink(pub)} target="_blank" rel="noopener">
+                  {pub.title}
+                </a>
+              ) : (
+                pub.title
+              )}
+            </p>
+            <p class="meta muted">
+              {pub.authors.join(', ')}
+              {pub.venue && <> · <em>{pub.venue}</em></>}
+              {group.year === null && <> · {pub.year}</>}
+            </p>
+            {showAbstract && pub.abstract?.[lang] && <p class="abstract muted">{pub.abstract[lang]}</p>}
+            {typeof pub.citations === 'number' && pub.citations > 0 && (
+              <p class="meta muted">
+                {t('pub.citedBy')} {pub.citations}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))
+}
+
+<style>
+  .year {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-subtle);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+    margin-top: 1.8rem;
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pub {
+    padding-block: 0.9rem;
+    max-width: var(--measure);
+  }
+
+  .pub + .pub {
+    border-top: 1px solid var(--border);
+  }
+
+  .title {
+    margin: 0 0 0.2rem;
+    font-weight: 500;
+  }
+
+  .title a {
+    color: var(--fg);
+    text-decoration-color: var(--fg-subtle);
+  }
+
+  .title a:hover {
+    color: var(--accent);
+  }
+
+  .meta,
+  .abstract {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .abstract {
+    margin-top: 0.4rem;
+  }
+</style>

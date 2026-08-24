@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import profile from '../data/profile.json';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap inner">
+    <span>© {year} {profile.name}</span>
+    <span class="muted">{t('footer.builtWith')}</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-block: 1.5rem;
+    font-size: 0.88rem;
+  }
+
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

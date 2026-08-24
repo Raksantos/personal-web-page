@@ -1,0 +1,92 @@
+---
+import { existsSync } from 'node:fs';
+import ProfileLinks from '../ProfileLinks.astro';
+import education from '../../data/education.json';
+import profile from '../../data/profile.json';
+import type { Education } from '../../data/types';
+import { getLangFromUrl, useTranslations, withBase } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const entries = [...(education as Education[])].sort((a, b) => (b.start ?? 0) - (a.start ?? 0));
+const hasCv = Boolean(profile.cv) && existsSync(new URL(`../../../public/${profile.cv}`, import.meta.url));
+
+function period(item: Education): string {
+  if (!item.start && !item.end) return '';
+  return `${item.start ?? '?'} – ${item.end ?? (lang === 'pt' ? 'atual' : 'present')}`;
+}
+---
+
+<section class="section">
+  <h1>{t('cv.title')}</h1>
+
+  <ul class="link-row actions">
+    {
+      hasCv && (
+        <li>
+          <a class="pill" href={withBase(profile.cv)}>{t('cv.download')}</a>
+        </li>
+      )
+    }
+    {
+      profile.links.lattes && (
+        <li>
+          <a class="pill" href={profile.links.lattes} target="_blank" rel="noopener">
+            {t('cv.lattes')}
+          </a>
+        </li>
+      )
+    }
+  </ul>
+
+  {
+    entries.length > 0 && (
+      <>
+        <h2>{t('section.education')}</h2>
+        <ul class="timeline">
+          {entries.map((item) => (
+            <li>
+              <p class="degree">{item.degree[lang]}</p>
+              <p class="muted">
+                {item.institution}
+                {period(item) && <> · {period(item)}</>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2>{t('section.profiles')}</h2>
+  <ProfileLinks />
+</section>
+
+<style>
+  .actions {
+    margin-block: 1.2rem 2rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    max-width: var(--measure);
+  }
+
+  .timeline li {
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .degree {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .timeline p.muted {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>

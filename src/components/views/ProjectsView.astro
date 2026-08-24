@@ -1,0 +1,30 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import projects from '../../data/projects.json';
+import type { Project } from '../../data/types';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const all = [...(projects as Project[])].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+---
+
+<section class="section">
+  <h1>{t('proj.title')}</h1>
+  <p class="muted prose">{t('proj.intro')}</p>
+
+  {all.length === 0 && <p class="muted">{t('proj.empty')}</p>}
+
+  <div class="grid">
+    {all.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import { existsSync } from 'node:fs';
+import profile from '../data/profile.json';
+import ProfileLinks from './ProfileLinks.astro';
+import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// The avatar is optional: drop a file in public/ and set `avatar` in profile.json.
+const hasAvatar = Boolean(profile.avatar) && existsSync(new URL(`../../public/${profile.avatar}`, import.meta.url));
+const initials = profile.name
+  .split(/\s+/)
+  .filter(Boolean)
+  .map((part) => part[0])
+  .filter((c) => c === c.toUpperCase())
+  .slice(0, 2)
+  .join('');
+
+const interests = profile.interests[lang] ?? [];
+const bio = profile.bio[lang] ?? [];
+const affiliation = profile.affiliation[lang];
+---
+
+<section class="hero section">
+  <div class="portrait" aria-hidden={hasAvatar ? undefined : 'true'}>
+    {
+      hasAvatar ? (
+        <img src={withBase(profile.avatar)} alt={profile.name} width="160" height="160" />
+      ) : (
+        <span class="initials">{initials}</span>
+      )
+    }
+  </div>
+
+  <div class="intro prose">
+    <p class="eyebrow">{profile.headline[lang]}</p>
+    <h1>{profile.name}</h1>
+    {affiliation && <p class="muted affiliation">{affiliation}</p>}
+    {bio.map((paragraph) => <p>{paragraph}</p>)}
+
+    {
+      interests.length > 0 && (
+        <>
+          <h2 class="interests-title">{t('hero.interests')}</h2>
+          <ul class="tag-row">
+            {interests.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <ProfileLinks />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding-top: 3rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  .portrait {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .initials {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--accent);
+  }
+
+  .affiliation {
+    margin-top: -0.4rem;
+  }
+
+  .interests-title {
+    font-size: 0.95rem;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fg-subtle);
+    margin-top: 1.6rem;
+  }
+
+  :global(.hero .link-row) {
+    margin-top: 1.6rem;
+  }
+</style>

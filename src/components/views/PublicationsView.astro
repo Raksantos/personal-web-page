@@ -1,0 +1,90 @@
+---
+import PublicationList from '../PublicationList.astro';
+import publications from '../../data/publications.json';
+import type { Publication, PublicationType } from '../../data/types';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const all = publications as Publication[];
+
+const filterKeys: PublicationType[] = ['journal', 'conference', 'preprint', 'chapter', 'thesis', 'other'];
+const present = filterKeys.filter((key) => all.some((pub) => pub.type === key));
+
+const filterLabel = {
+  journal: t('pub.filter.journal'),
+  conference: t('pub.filter.conference'),
+  preprint: t('pub.filter.preprint'),
+  chapter: t('pub.filter.chapter'),
+  thesis: t('pub.filter.thesis'),
+  other: t('pub.filter.other'),
+} as const;
+---
+
+<section class="section">
+  <h1>{t('pub.title')}</h1>
+  <p class="muted prose">{t('pub.intro')}</p>
+
+  {
+    present.length > 1 && (
+      <div class="filters" role="group" aria-label={t('pub.title')}>
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">
+          {t('pub.filter.all')}
+        </button>
+        {present.map((key) => (
+          <button class="pill" type="button" data-filter={key} aria-pressed="false">
+            {filterLabel[key]}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <div id="publication-list">
+    <PublicationList publications={all} grouped showAbstract />
+  </div>
+</section>
+
+<script>
+  // Progressive enhancement: without JS every publication stays visible.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const list = document.getElementById('publication-list');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+      list?.querySelectorAll<HTMLElement>('.pub').forEach((item) => {
+        item.hidden = filter !== 'all' && item.dataset.type !== filter;
+      });
+
+      // Hide year headings whose entries are all filtered out.
+      list?.querySelectorAll<HTMLElement>('.group').forEach((group) => {
+        const visible = group.querySelectorAll<HTMLElement>('.pub:not([hidden])').length;
+        group.hidden = visible === 0;
+      });
+    });
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 1.4rem 0.5rem;
+  }
+
+  button.pill {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  button.pill[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
