@@ -22,10 +22,10 @@ runtime — no external service is contacted when a visitor loads the page.
 |---|---|---|
 | `profile.json` | Name, headline, bio, interests, profile links | You |
 | `publications.json` | Publication list | Lattes + Scholar scripts, plus hand edits |
-| `projects.json` | Project cards | You |
 | `education.json` | Degrees | Lattes script |
 | `advising.json` | Thesis supervisions and examination boards | Lattes script |
 | `experience.json` | Professional and research positions | You |
+| `patents.json` | Patents and registered software | You |
 | `metrics.json` | Citations, h-index, i10 | Scholar script |
 
 Prose fields are bilingual objects: `{ "en": "...", "pt": "..." }`. Structural
@@ -97,3 +97,7 @@ it works locally and 404s in production.
 2. Add the labels to both `ui.en` and `ui.pt`.
 3. Create the view in `src/components/views/` and two thin route files:
    `src/pages/<slug>.astro` and `src/pages/pt/<slug-pt>.astro`.
+
+The CV is split in two: `/cv` is the academic record (education, patents,
+supervisions, examination boards, Lattes link) and `/resume` is the professional
+one (positions held, PDF download).

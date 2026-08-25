@@ -2,17 +2,14 @@
 import Hero from '../Hero.astro';
 import MetricsBar from '../MetricsBar.astro';
 import PublicationList from '../PublicationList.astro';
-import ProjectCard from '../ProjectCard.astro';
 import publications from '../../data/publications.json';
-import projects from '../../data/projects.json';
-import type { Project, Publication } from '../../data/types';
+import type { Publication } from '../../data/types';
 import { getLangFromUrl, pathFor, useTranslations } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const allPublications = publications as Publication[];
-const allProjects = projects as Project[];
 
 // "featured" wins; otherwise fall back to the most recent entries.
 const featuredPublications = (
@@ -21,9 +18,6 @@ const featuredPublications = (
     : [...allPublications].sort((a, b) => b.year - a.year)
 ).slice(0, 3);
 
-const featuredProjects = (
-  allProjects.some((p) => p.featured) ? allProjects.filter((p) => p.featured) : allProjects
-).slice(0, 3);
 ---
 
 <Hero />
@@ -40,27 +34,3 @@ const featuredProjects = (
     </section>
   )
 }
-
-{
-  featuredProjects.length > 0 && (
-    <section class="section">
-      <div class="section-head">
-        <h2>{t('section.featuredProjects')}</h2>
-        <a href={pathFor('projects', lang)}>{t('action.seeAll')} →</a>
-      </div>
-      <div class="grid">
-        {featuredProjects.map((project) => (
-          <ProjectCard project={project} />
-        ))}
-      </div>
-    </section>
-  )
-}
-
-<style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
-  }
-</style>

@@ -11,8 +11,8 @@ export const defaultLang: Lang = 'en';
 export const routes = {
   home: { en: '', pt: '' },
   publications: { en: 'publications', pt: 'publicacoes' },
-  projects: { en: 'projects', pt: 'projetos' },
   cv: { en: 'cv', pt: 'cv' },
+  resume: { en: 'resume', pt: 'curriculo-profissional' },
 } as const;
 
 export type RouteKey = keyof typeof routes;
@@ -22,8 +22,8 @@ export const ui = {
     'a11y.skip': 'Skip to content',
     'nav.home': 'Home',
     'nav.publications': 'Publications',
-    'nav.projects': 'Projects',
-    'nav.cv': 'CV',
+    'nav.cv': 'Academic CV',
+    'nav.resume': 'Professional CV',
     'hero.interests': 'Research interests',
     'hero.contact': 'Get in touch',
     'metrics.title': 'Google Scholar',
@@ -33,7 +33,6 @@ export const ui = {
     'metrics.updated': 'Updated',
     'metrics.empty': 'Metrics have not been imported yet.',
     'section.featuredPublications': 'Selected publications',
-    'section.featuredProjects': 'Selected projects',
     'section.experience': 'Experience',
     'section.education': 'Education',
     'section.supervisions': 'Supervisions',
@@ -53,12 +52,9 @@ export const ui = {
     'pub.filter.other': 'Other',
     'pub.empty': 'No publications imported yet.',
     'pub.citedBy': 'Cited by',
-    'proj.title': 'Projects',
-    'proj.intro': 'Research code, tools and side projects.',
-    'proj.repo': 'Repository',
-    'proj.demo': 'Live',
-    'proj.empty': 'No projects listed yet.',
-    'cv.title': 'Curriculum Vitae',
+    'cv.title': 'Academic CV',
+    'resume.title': 'Professional CV',
+    'section.patents': 'Patents and software registrations',
     'cv.download': 'Download PDF',
     'cv.lattes': 'Full CV on Lattes',
     'cv.advisor': 'Advisor',
@@ -70,8 +66,8 @@ export const ui = {
     'a11y.skip': 'Pular para o conteúdo',
     'nav.home': 'Início',
     'nav.publications': 'Publicações',
-    'nav.projects': 'Projetos',
-    'nav.cv': 'Currículo',
+    'nav.cv': 'Currículo Acadêmico',
+    'nav.resume': 'Currículo Profissional',
     'hero.interests': 'Interesses de pesquisa',
     'hero.contact': 'Fale comigo',
     'metrics.title': 'Google Scholar',
@@ -81,7 +77,6 @@ export const ui = {
     'metrics.updated': 'Atualizado em',
     'metrics.empty': 'As métricas ainda não foram importadas.',
     'section.featuredPublications': 'Publicações selecionadas',
-    'section.featuredProjects': 'Projetos selecionados',
     'section.experience': 'Experiência',
     'section.education': 'Formação',
     'section.supervisions': 'Orientações',
@@ -101,12 +96,9 @@ export const ui = {
     'pub.filter.other': 'Outras',
     'pub.empty': 'Nenhuma publicação importada ainda.',
     'pub.citedBy': 'Citado por',
-    'proj.title': 'Projetos',
-    'proj.intro': 'Código de pesquisa, ferramentas e projetos paralelos.',
-    'proj.repo': 'Repositório',
-    'proj.demo': 'Ver online',
-    'proj.empty': 'Nenhum projeto listado ainda.',
-    'cv.title': 'Currículo',
+    'cv.title': 'Currículo Acadêmico',
+    'resume.title': 'Currículo Profissional',
+    'section.patents': 'Patentes e registros de software',
     'cv.download': 'Baixar PDF',
     'cv.lattes': 'Currículo completo no Lattes',
     'cv.advisor': 'Orientador',
@@ -172,11 +164,11 @@ export function routeKeyFromUrl(url: URL): RouteKey {
   return found ?? 'home';
 }
 
-export const navOrder: RouteKey[] = ['home', 'publications', 'projects', 'cv'];
+export const navOrder: RouteKey[] = ['home', 'publications', 'cv', 'resume'];
 
 export const navLabelKey: Record<RouteKey, UIKey> = {
   home: 'nav.home',
   publications: 'nav.publications',
-  projects: 'nav.projects',
   cv: 'nav.cv',
+  resume: 'nav.resume',
 };

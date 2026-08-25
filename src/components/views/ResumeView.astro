@@ -1,0 +1,100 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import ProfileLinks from '../ProfileLinks.astro';
+import experience from '../../data/experience.json';
+import profile from '../../data/profile.json';
+import type { Experience } from '../../data/types';
+import { getLangFromUrl, useTranslations, withBase } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Resolve from the project root, not `import.meta.url`: at build time this module
+// runs from a bundled chunk, so the relative path silently missed public/.
+const hasCv = Boolean(profile.cv) && existsSync(join(process.cwd(), 'public', profile.cv));
+
+// Current roles lead, then most recent start — otherwise a short finished job
+// that started later outranks the position actually held today.
+const roles = [...(experience as Experience[])].sort(
+  (a, b) =>
+    Number(b.end === null) - Number(a.end === null) ||
+    (b.start ?? 0) - (a.start ?? 0) ||
+    (b.end ?? 0) - (a.end ?? 0),
+);
+
+function span(start: number | null, end: number | null): string {
+  if (!start && !end) return '';
+  return `${start ?? '?'} – ${end ?? (lang === 'pt' ? 'atual' : 'present')}`;
+}
+---
+
+<section class="section">
+  <h1>{t('resume.title')}</h1>
+
+  {
+    hasCv && (
+      <ul class="link-row actions">
+        <li>
+          <a class="pill" href={withBase(profile.cv)}>{t('cv.download')}</a>
+        </li>
+      </ul>
+    )
+  }
+
+  {
+    roles.length > 0 && (
+      <>
+        <h2>{t('section.experience')}</h2>
+        <ul class="timeline">
+          {roles.map((role) => (
+            <li>
+              <p class="role">{role.role[lang]}</p>
+              <p class="muted">
+                {role.organization}
+                {span(role.start, role.end) && <> · {span(role.start, role.end)}</>}
+              </p>
+              {role.description?.[lang] && <p class="muted detail">{role.description[lang]}</p>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2>{t('section.profiles')}</h2>
+  <ProfileLinks />
+</section>
+
+<style>
+  .actions {
+    margin-block: 1.2rem 2rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    max-width: var(--measure);
+  }
+
+  .timeline li {
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .role {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .timeline p.muted {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .detail {
+    margin-top: 0.3rem;
+    max-width: var(--measure);
+  }
+</style>

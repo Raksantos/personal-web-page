@@ -5,8 +5,8 @@
     "pt": "Doutorando — Ciência da Computação"
   },
   "affiliation": {
-    "en": "PhD student at DCC/UFMG · Professor at IFAL",
-    "pt": "Doutorando no DCC/UFMG · Professor no IFAL"
+    "en": "PhD student at DCC/UFMG · Incoming Professor at IFAL",
+    "pt": "Doutorando no DCC/UFMG · Professor no IFAL (a tomar posse)"
   },
   "location": {
     "en": "Brazil",
@@ -17,11 +17,11 @@
   "cv": "RodrigoSantosSilva-CV.pdf",
   "bio": {
     "en": [
-      "PhD student in Computer Science at DCC/UFMG and professor at IFAL, working at the intersection of machine learning and software engineering. My published work spans gamification analytics and intelligent tutoring systems, applied machine learning for health and education data, and reinforcement learning for robot control.",
+      "PhD student in Computer Science at DCC/UFMG and incoming professor at IFAL, working at the intersection of machine learning and software engineering. My published work spans gamification analytics and intelligent tutoring systems, applied machine learning for health and education data, and reinforcement learning for robot control.",
       "Earlier publications focus on learning dashboards and open learner models for adaptive educational systems; recent work moves toward deep reinforcement learning for quadruped locomotion, biomedical signal reconstruction, and forecasting models for public education data."
     ],
     "pt": [
-      "Doutorando em Ciência da Computação no DCC/UFMG e professor no IFAL, atuando na interseção entre aprendizado de máquina e engenharia de software. Minhas publicações abrangem analytics de gamificação e sistemas tutores inteligentes, aprendizado de máquina aplicado a dados de saúde e educação, e aprendizado por reforço para controle de robôs.",
+      "Doutorando em Ciência da Computação no DCC/UFMG e professor aprovado no IFAL, atuando na interseção entre aprendizado de máquina e engenharia de software. Minhas publicações abrangem analytics de gamificação e sistemas tutores inteligentes, aprendizado de máquina aplicado a dados de saúde e educação, e aprendizado por reforço para controle de robôs.",
       "As publicações iniciais tratam de dashboards de aprendizagem e open learner models para sistemas educacionais adaptativos; os trabalhos recentes avançam para aprendizado por reforço profundo aplicado à locomoção de quadrúpedes, reconstrução de sinais biomédicos e modelos de previsão para dados da educação pública."
     ]
   },
@@ -49,7 +49,7 @@
     "researchgate": "https://www.researchgate.net/profile/Rodrigo-Da-Silva-19",
     "linkedin": "https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/",
     "github": "https://github.com/Raksantos",
-    "orcid": "",
+    "orcid": "https://orcid.org/0000-0001-6795-1597",
     "email": "mailto:rodrigosnt3@gmail.com"
   }
 }

@@ -1,37 +1,23 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import ProfileLinks from '../ProfileLinks.astro';
 import advising from '../../data/advising.json';
 import education from '../../data/education.json';
-import experience from '../../data/experience.json';
+import patents from '../../data/patents.json';
 import profile from '../../data/profile.json';
-import type { Advising, Education, Experience } from '../../data/types';
-import { getLangFromUrl, useTranslations, withBase } from '../../i18n/ui';
+import type { Advising, Education, Patent } from '../../data/types';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const entries = [...(education as Education[])].sort((a, b) => (b.start ?? 0) - (a.start ?? 0));
-// Resolve from the project root, not `import.meta.url`: at build time this module
-// runs from a bundled chunk, so the relative path silently missed public/.
-const hasCv = Boolean(profile.cv) && existsSync(join(process.cwd(), 'public', profile.cv));
-
-const period = (item: Education): string => span(item.start, item.end);
-
-// Current roles lead, then most recent start — otherwise a short finished job
-// that started later outranks the position actually held today.
-const roles = [...(experience as Experience[])].sort(
-  (a, b) =>
-    Number(b.end === null) - Number(a.end === null) ||
-    (b.start ?? 0) - (a.start ?? 0) ||
-    (b.end ?? 0) - (a.end ?? 0),
+const registrations = [...(patents as Patent[])].sort(
+  (a, b) => b.year - a.year || a.title.localeCompare(b.title),
 );
 
-/** Education and Experience share the same "2019 – 2023" / "2025 – present" shape. */
-function span(start: number | null, end: number | null): string {
-  if (!start && !end) return '';
-  return `${start ?? '?'} – ${end ?? (lang === 'pt' ? 'atual' : 'present')}`;
+function period(item: Education): string {
+  if (!item.start && !item.end) return '';
+  return `${item.start ?? '?'} – ${item.end ?? (lang === 'pt' ? 'atual' : 'present')}`;
 }
 
 const allAdvising = advising as Advising[];
@@ -49,42 +35,15 @@ function advisingMeta(item: Advising): string {
 <section class="section">
   <h1>{t('cv.title')}</h1>
 
-  <ul class="link-row actions">
-    {
-      hasCv && (
-        <li>
-          <a class="pill" href={withBase(profile.cv)}>{t('cv.download')}</a>
-        </li>
-      )
-    }
-    {
-      profile.links.lattes && (
+  {
+    profile.links.lattes && (
+      <ul class="link-row actions">
         <li>
           <a class="pill" href={profile.links.lattes} target="_blank" rel="noopener">
             {t('cv.lattes')}
           </a>
         </li>
-      )
-    }
-  </ul>
-
-  {
-    roles.length > 0 && (
-      <>
-        <h2>{t('section.experience')}</h2>
-        <ul class="timeline">
-          {roles.map((role) => (
-            <li>
-              <p class="degree">{role.role[lang]}</p>
-              <p class="muted">
-                {role.organization}
-                {span(role.start, role.end) && <> · {span(role.start, role.end)}</>}
-              </p>
-              {role.description?.[lang] && <p class="muted detail">{role.description[lang]}</p>}
-            </li>
-          ))}
-        </ul>
-      </>
+      </ul>
     )
   }
 
@@ -107,6 +66,25 @@ function advisingMeta(item: Advising): string {
                   {item.coadvisor && <> · {t('cv.coadvisor')}: {item.coadvisor}</>}
                 </p>
               )}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    registrations.length > 0 && (
+      <>
+        <h2>{t('section.patents')}</h2>
+        <ul class="timeline">
+          {registrations.map((item) => (
+            <li>
+              <p class="degree">{item.title}</p>
+              <p class="muted">{item.authors.join('; ')}</p>
+              <p class="muted">
+                {item.kind[lang]} · {item.registration} · {item.registrar} · {item.year}
+              </p>
             </li>
           ))}
         </ul>
@@ -163,11 +141,6 @@ function advisingMeta(item: Advising): string {
   .degree {
     margin: 0;
     font-weight: 500;
-  }
-
-  .detail {
-    margin-top: 0.3rem;
-    max-width: var(--measure);
   }
 
   .thesis {

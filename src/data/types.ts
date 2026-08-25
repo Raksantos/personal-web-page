@@ -35,17 +35,6 @@ export interface Publication {
   source: string;
 }
 
-export interface Project {
-  id: string;
-  title: string;
-  year: number;
-  tags: string[];
-  repo: string;
-  url: string;
-  featured?: boolean;
-  description: I18nText;
-}
-
 export interface Metrics {
   source: string;
   updatedAt: string | null;
@@ -53,6 +42,21 @@ export interface Metrics {
   citations5y: number | null;
   hIndex: number | null;
   i10Index: number | null;
+}
+
+/** A patent or registered computer program. */
+export interface Patent {
+  id: string;
+  title: string;
+  authors: string[];
+  kind: I18nText;
+  /** Registration number, e.g. BR512020001272-8. */
+  registration: string;
+  registrar: string;
+  /** ISO date of registration. */
+  date: string;
+  year: number;
+  source: string;
 }
 
 /** A professional or research position. `end: null` means it is current. */
