@@ -31,6 +31,8 @@ There is no test suite and no linter — `npm run build` is the only check. It t
 
 **The deploy base is load-bearing.** The site lives at `/personal-web-page`, not at a domain root. Every internal href and asset must go through `withBase()` or `pathFor()` from `src/i18n/ui.ts`. A hand-written `/foo` works in dev and 404s in production — this is the single most common way to break the site.
 
+**`advising.json` is Lattes-only.** Supervisions and examination boards have no Scholar equivalent, so the section on the CV page stays empty until someone exports the Lattes XML and runs `npm run refresh:lattes`. Both that file and `education.json` are written only when the parse yields something, so a failed import never wipes them.
+
 **Import scripts own some fields, humans own others.** `scripts/parse-lattes.mjs` and `scripts/fetch_scholar.py` write into `src/data/`, merging by *normalized title*, so hand-written abstracts, `featured: true` and custom URLs survive a re-import. Entries marked `"source": "manual"` must never have their bibliographic fields clobbered. Scholar is authoritative only for citation counts.
 
 **Empty data is a supported state.** Views hide their section or render a `*.empty` string when a list is empty — `HomeView` skips the whole "Selected …" block, `ProfileLinks` renders only the links with a non-empty URL. Fixtures are not needed to see a page.

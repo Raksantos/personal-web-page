@@ -1,20 +1,35 @@
 ---
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import ProfileLinks from '../ProfileLinks.astro';
+import advising from '../../data/advising.json';
 import education from '../../data/education.json';
 import profile from '../../data/profile.json';
-import type { Education } from '../../data/types';
+import type { Advising, Education } from '../../data/types';
 import { getLangFromUrl, useTranslations, withBase } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const entries = [...(education as Education[])].sort((a, b) => (b.start ?? 0) - (a.start ?? 0));
-const hasCv = Boolean(profile.cv) && existsSync(new URL(`../../../public/${profile.cv}`, import.meta.url));
+// Resolve from the project root, not `import.meta.url`: at build time this module
+// runs from a bundled chunk, so the relative path silently missed public/.
+const hasCv = Boolean(profile.cv) && existsSync(join(process.cwd(), 'public', profile.cv));
 
 function period(item: Education): string {
   if (!item.start && !item.end) return '';
   return `${item.start ?? '?'} – ${item.end ?? (lang === 'pt' ? 'atual' : 'present')}`;
+}
+
+const allAdvising = advising as Advising[];
+const supervisions = allAdvising.filter((item) => item.kind === 'supervision');
+const boards = allAdvising.filter((item) => item.kind === 'board');
+
+/** "Student · Institution · 2024 (ongoing)" — every part is optional. */
+function advisingMeta(item: Advising): string {
+  const year = item.year ? String(item.year) : '';
+  const stamp = item.status === 'ongoing' ? [year, t('adv.ongoing')].filter(Boolean).join(' · ') : year;
+  return [item.student, item.institution, stamp].filter(Boolean).join(' · ');
 }
 ---
 
@@ -56,6 +71,31 @@ function period(item: Education): string {
           ))}
         </ul>
       </>
+    )
+  }
+
+  {
+    [
+      { key: 'section.supervisions', items: supervisions },
+      { key: 'section.boards', items: boards },
+    ].map(
+      ({ key, items }) =>
+        items.length > 0 && (
+          <>
+            <h2>{t(key as 'section.supervisions')}</h2>
+            <ul class="timeline">
+              {items.map((item) => (
+                <li>
+                  <p class="degree">{item.title}</p>
+                  <p class="muted">
+                    {item.level[lang]}
+                    {advisingMeta(item) && <> · {advisingMeta(item)}</>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ),
     )
   }
 

@@ -55,6 +55,20 @@ export interface Metrics {
   i10Index: number | null;
 }
 
+/** A thesis supervision, or a seat on an examination board. */
+export interface Advising {
+  id: string;
+  kind: 'supervision' | 'board';
+  /** Degree level, already labelled in both languages by the Lattes script. */
+  level: I18nText;
+  title: string;
+  student: string;
+  institution: string;
+  year: number | null;
+  status: 'completed' | 'ongoing';
+  source: string;
+}
+
 export interface Education {
   degree: I18nText;
   institution: string;

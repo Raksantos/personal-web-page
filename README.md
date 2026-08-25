@@ -24,6 +24,7 @@ runtime — no external service is contacted when a visitor loads the page.
 | `publications.json` | Publication list | Lattes + Scholar scripts, plus hand edits |
 | `projects.json` | Project cards | You |
 | `education.json` | Degrees | Lattes script |
+| `advising.json` | Thesis supervisions and examination boards | Lattes script |
 | `metrics.json` | Citations, h-index, i10 | Scholar script |
 
 Prose fields are bilingual objects: `{ "en": "...", "pt": "..." }`. Structural
@@ -48,8 +49,10 @@ the full shape.
 3. Unzip it and put `curriculo.xml` at `src/data/lattes/curriculo.xml`
 4. `npm run refresh:lattes`
 
-This fills `publications.json` (journal articles, conference papers, book chapters)
-and `education.json`. Entries are merged by normalized title, so anything you wrote
+This fills `publications.json` (journal articles, conference papers, book chapters),
+`education.json`, and `advising.json` (supervisions and examination boards, including
+TCC). The advising walker matches Lattes tags by pattern rather than by exact path,
+so an export that names a tag slightly differently still lands. Entries are merged by normalized title, so anything you wrote
 by hand — abstract translations, `featured: true`, custom URLs — survives a re-import.
 The XML is ISO-8859-1; the script decodes it explicitly so accents come out right.
 

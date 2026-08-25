@@ -20,6 +20,7 @@ const root = new URL('../', import.meta.url);
 const xmlPath = new URL('src/data/lattes/curriculo.xml', root);
 const publicationsPath = new URL('src/data/publications.json', root);
 const educationPath = new URL('src/data/education.json', root);
+const advisingPath = new URL('src/data/advising.json', root);
 
 if (!existsSync(xmlPath)) {
   console.error(`Lattes XML not found at ${fileURLToPath(xmlPath)}`);
@@ -208,7 +209,113 @@ if (education.length > 0) {
   writeFileSync(educationPath, `${JSON.stringify(education, null, 2)}\n`, 'utf-8');
 }
 
+// --- Supervisions and examination boards -----------------------------------
+//
+// Lattes nests these several levels deep and names the tags differently per
+// degree (…-PARA-MESTRADO, …-DE-GRADUACAO, OUTRAS-ORIENTACOES-CONCLUIDAS with a
+// NATUREZA attribute, and so on). Rather than hardcode every path, walk the
+// whole document and match tag names by pattern, then read attributes by
+// suffix — an export that spells a tag slightly differently still lands.
+
+const SUPERVISION_DONE = /^(ORIENTACOES-CONCLUIDAS-PARA-|OUTRAS-ORIENTACOES-CONCLUIDAS$)/;
+const SUPERVISION_ONGOING = /^(ORIENTACAO-EM-ANDAMENTO-DE-|OUTRAS-ORIENTACOES-EM-ANDAMENTO$)/;
+const BOARD = /^PARTICIPACAO-EM-BANCA-(DE|JULGADORA)/;
+
+const levelLabels = [
+  [/DOUTORADO/, { en: 'PhD thesis', pt: 'Doutorado' }],
+  [/MESTRADO/, { en: "Master's dissertation", pt: 'Mestrado' }],
+  [/QUALIFICACAO/, { en: 'Qualifying exam', pt: 'Exame de qualificação' }],
+  [/CONCLUSAO[-_]DE[-_]CURSO|GRADUACAO|MONOGRAFIA|TCC/, { en: 'Undergraduate thesis (TCC)', pt: 'TCC (graduação)' }],
+  [/INICIACAO/, { en: 'Undergraduate research', pt: 'Iniciação científica' }],
+  [/ESPECIALIZACAO|APERFEICOAMENTO/, { en: 'Specialization', pt: 'Especialização' }],
+  [/POS-DOUTORADO/, { en: 'Postdoc', pt: 'Pós-doutorado' }],
+];
+
+function levelFrom(...hints) {
+  const haystack = hints.filter(Boolean).join(' ').toUpperCase();
+  for (const [pattern, label] of levelLabels) {
+    if (pattern.test(haystack)) return label;
+  }
+  return null;
+}
+
+/** Every @attribute on a node and on its direct children, in one flat bag. */
+function attributeBag(node) {
+  const bag = {};
+  const collect = (candidate) => {
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return;
+    for (const [key, value] of Object.entries(candidate)) {
+      if (key.startsWith('@') && typeof value !== 'object') bag[key.slice(1)] = String(value);
+    }
+  };
+  collect(node);
+  for (const child of Object.values(node ?? {})) collect(child);
+  return bag;
+}
+
+const pick = (bag, pattern) => {
+  const key = Object.keys(bag).find((name) => pattern.test(name) && bag[name].trim());
+  return key ? bag[key].trim() : '';
+};
+
+const advising = [];
+const seenAdvising = new Set();
+
+function collectAdvising(node, tag) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const item of node) collectAdvising(item, tag);
+    return;
+  }
+
+  const kind = SUPERVISION_DONE.test(tag) || SUPERVISION_ONGOING.test(tag) ? 'supervision' : BOARD.test(tag) ? 'board' : null;
+  if (kind) {
+    const bag = attributeBag(node);
+    const title = pick(bag, /TITULO/);
+    if (title) {
+      const nature = pick(bag, /NATUREZA|^TIPO/);
+      const level = levelFrom(tag, nature);
+      const year = toYear(pick(bag, /^ANO/)) || null;
+      // Lattes says ORIENTADO, ORIENTANDO or CANDIDATO depending on the tag.
+      const student = pick(bag, /NOME-DO-(ORIENTA|CANDIDATO|ALUNO)/);
+      const key = `${kind}|${normalizeTitle(title)}|${normalizeTitle(student)}`;
+      if (!seenAdvising.has(key)) {
+        seenAdvising.add(key);
+        advising.push({
+          id: slug(`${kind}-${title}`, year ?? 0),
+          kind,
+          level: level ?? { en: 'Other', pt: 'Outra' },
+          title,
+          student,
+          institution: pick(bag, /NOME-(D[AO]-)?INSTITUICAO/),
+          year,
+          status: SUPERVISION_ONGOING.test(tag) ? 'ongoing' : 'completed',
+          source: 'lattes',
+        });
+      }
+    }
+  }
+
+  // Containers share the entry prefixes, so keep descending regardless.
+  for (const [childTag, child] of Object.entries(node)) {
+    if (!childTag.startsWith('@')) collectAdvising(child, childTag);
+  }
+}
+
+collectAdvising(cv, 'CURRICULO-VITAE');
+
+// Same guard as education: never let a partial parse wipe existing entries.
+if (advising.length > 0) {
+  advising.sort(
+    (a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title),
+  );
+  writeFileSync(advisingPath, `${JSON.stringify(advising, null, 2)}\n`, 'utf-8');
+}
+
+const supervisions = advising.filter((item) => item.kind === 'supervision').length;
+
 console.log(
   `Lattes (${encoding}): ${parsed.length} publications parsed — ${added} new, ${updated} updated; ` +
-    `${education.length} education entries.`,
+    `${education.length} education entries; ` +
+    `${supervisions} supervisions and ${advising.length - supervisions} board participations.`,
 );
