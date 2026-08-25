@@ -5,35 +5,49 @@
     "pt": "Doutorando — Ciência da Computação"
   },
   "affiliation": {
-    "en": "",
-    "pt": ""
+    "en": "PhD student at DCC/UFMG · Professor at IFAL",
+    "pt": "Doutorando no DCC/UFMG · Professor no IFAL"
   },
   "location": {
     "en": "Brazil",
     "pt": "Brasil"
   },
   "email": "rodrigosnt3@gmail.com",
-  "avatar": "avatar.jpg",
+  "avatar": "profile-photo.png",
   "cv": "",
   "bio": {
     "en": [
-      "Replace this paragraph with a short introduction: what you research, the problems you care about, and the methods you use.",
-      "A second paragraph can cover your current position, collaborations, and what you are looking for."
+      "PhD student in Computer Science at DCC/UFMG and professor at IFAL, working at the intersection of machine learning and software engineering. My published work spans gamification analytics and intelligent tutoring systems, applied machine learning for health and education data, and reinforcement learning for robot control.",
+      "Earlier publications focus on learning dashboards and open learner models for adaptive educational systems; recent work moves toward deep reinforcement learning for quadruped locomotion, biomedical signal reconstruction, and forecasting models for public education data."
     ],
     "pt": [
-      "Substitua este parágrafo por uma introdução curta: o que você pesquisa, os problemas que te interessam e os métodos que usa.",
-      "Um segundo parágrafo pode cobrir sua posição atual, colaborações e o que você procura."
+      "Doutorando em Ciência da Computação no DCC/UFMG e professor no IFAL, atuando na interseção entre aprendizado de máquina e engenharia de software. Minhas publicações abrangem analytics de gamificação e sistemas tutores inteligentes, aprendizado de máquina aplicado a dados de saúde e educação, e aprendizado por reforço para controle de robôs.",
+      "As publicações iniciais tratam de dashboards de aprendizagem e open learner models para sistemas educacionais adaptativos; os trabalhos recentes avançam para aprendizado por reforço profundo aplicado à locomoção de quadrúpedes, reconstrução de sinais biomédicos e modelos de previsão para dados da educação pública."
     ]
   },
   "interests": {
-    "en": ["Reinforcement Learning", "Autonomous Driving", "Software Engineering"],
-    "pt": ["Aprendizado por Reforço", "Direção Autônoma", "Engenharia de Software"]
+    "en": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Reinforcement Learning",
+      "Software Engineering",
+      "Software Quality",
+      "Intelligent Tutoring Systems"
+    ],
+    "pt": [
+      "Inteligência Artificial",
+      "Aprendizado de Máquina",
+      "Aprendizado por Reforço",
+      "Engenharia de Software",
+      "Qualidade de Software",
+      "Sistemas Tutores Inteligentes"
+    ]
   },
   "links": {
-    "scholar": "",
-    "lattes": "",
-    "researchgate": "",
-    "linkedin": "",
+    "scholar": "https://scholar.google.com/citations?user=J_KfR3QAAAAJ",
+    "lattes": "https://lattes.cnpq.br/3509662844528194",
+    "researchgate": "https://www.researchgate.net/profile/Rodrigo-Da-Silva-19",
+    "linkedin": "https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/",
     "github": "https://github.com/Raksantos",
     "orcid": "",
     "email": "mailto:rodrigosnt3@gmail.com"

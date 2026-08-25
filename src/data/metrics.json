@@ -1,8 +1,8 @@
 {
-  "source": "placeholder",
-  "updatedAt": null,
-  "citations": null,
-  "citations5y": null,
-  "hIndex": null,
-  "i10Index": null
+  "source": "scholar",
+  "updatedAt": "2026-08-25",
+  "citations": 55,
+  "citations5y": 52,
+  "hIndex": 4,
+  "i10Index": 2
 }

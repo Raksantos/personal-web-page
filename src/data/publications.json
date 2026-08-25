@@ -1,18 +1,284 @@
 [
   {
-    "id": "placeholder-2025-example",
-    "title": "Example publication title goes here",
-    "authors": ["Silva, R. S.", "Coauthor, A."],
-    "year": 2025,
-    "venue": "Proceedings of Some Conference",
+    "id": "2026-deep-reinforcement-learning-for-quadruped-locomotion",
+    "title": "Deep Reinforcement Learning for Quadruped Locomotion in Genesis: A Comparative Study of PPO, SAC, and TD3 in Irregular Terrains",
+    "authors": [
+      "B Lemos",
+      "R Silva",
+      "G Maia",
+      "L Chaimowicz"
+    ],
+    "year": 2026,
+    "venue": "2026 Brazilian Conference on Robotics (CROS)",
     "type": "conference",
     "doi": "",
-    "url": "",
-    "featured": true,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:W7OEmFMy1HYC",
+    "featured": false,
+    "citations": 0,
     "abstract": {
-      "en": "One or two sentences summarising the contribution.",
-      "pt": "Uma ou duas frases resumindo a contribuição."
+      "en": "",
+      "pt": ""
     },
-    "source": "manual"
+    "source": "scholar"
+  },
+  {
+    "id": "2026-fuzzy-methods-for-enrollment-forecasting-an",
+    "title": "Fuzzy methods for enrollment forecasting: An analysis in the context of Brazil’s national textbook program (PNLD)",
+    "authors": [
+      "M Falcão",
+      "V Brasileiro",
+      "GHF de Miranda Oliveira",
+      "LLP dos Santos",
+      "…"
+    ],
+    "year": 2026,
+    "venue": "INTED2026 Proceedings",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:zYLM7Y9cAGgC",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2026-performance-analysis-of-machine-learning-models",
+    "title": "Performance Analysis of Machine Learning Models for Hand Gesture Recognition from Electromyographic Signals",
+    "authors": [
+      "LLC de Freitas",
+      "AB da Costa Neto",
+      "GLB Germano",
+      "MFHM da Silva",
+      "…"
+    ],
+    "year": 2026,
+    "venue": "Simpósio Brasileiro de Computação Aplicada à Saúde (SBCAS)",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:Y0pCki6q_DkC",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2025-a-computational-approach-to-feature-selection",
+    "title": "A Computational Approach to Feature Selection and Enrollment Forecasting in Brazilian Schoo",
+    "authors": [
+      "L SILVA",
+      "G OLIVEIRA",
+      "L CABRAL",
+      "R SILVA",
+      "L DOS SANTOS",
+      "…"
+    ],
+    "year": 2025,
+    "venue": "11th International Conference on Artificial Intelligence and Applications",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:YsMSGLbcyi4C",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2025-towards-actigraphy-data-reconstruction-exploring-machine",
+    "title": "Towards Actigraphy Data Reconstruction: Exploring Machine Learning Methods",
+    "authors": [
+      "RS da Silva¹",
+      "MF Herculano¹",
+      "GLB Germano¹",
+      "LLG Gitaí",
+      "TG de Andrade",
+      "…"
+    ],
+    "year": 2025,
+    "venue": "XXIX Brazilian Congress on Biomedical Engineering-Volume 3: Biomedical …",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:IjCSPb-OGe4C",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2025-uncovering-contextual-clusters-in-brazilian-public",
+    "title": "Uncovering contextual clusters in brazilian public education",
+    "authors": [
+      "DVL Correia",
+      "LC e Silva",
+      "GHF de Miranda Oliveira",
+      "RS da Silva",
+      "…"
+    ],
+    "year": 2025,
+    "venue": "ICERI2025 Proceedings",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:UeHWp8X0CEIC",
+    "featured": false,
+    "citations": 1,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2024-gamification-and-open-learner-model-an",
+    "title": "Gamification and open learner model: An experimental study on the effects on self-regulatory learning characteristics",
+    "authors": [
+      "FD Ferreira da Rocha",
+      "B Lemos",
+      "P Henrique de Brito",
+      "R Santos",
+      "…"
+    ],
+    "year": 2024,
+    "venue": "Education and Information Technologies 29 (3)",
+    "type": "journal",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:u5HHmVD_uO8C",
+    "featured": true,
+    "citations": 19,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2024-subspace-methods-for-dynamic-systems-identification",
+    "title": "Subspace Methods for Dynamic Systems Identification with MOESP",
+    "authors": [
+      "MFHM da Silva",
+      "RS da Silva",
+      "GR Leite",
+      "TD Cordeiro",
+      "ÍBQ de Araújo"
+    ],
+    "year": 2024,
+    "venue": "Congresso Brasileiro de Automática-CBA 4 (1)",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:9yKSN-GCB0IC",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2021-learning-and-gamification-dashboards-a-mixed",
+    "title": "Learning and gamification dashboards: A mixed-method study with teachers",
+    "authors": [
+      "K Tenório",
+      "B Lemos",
+      "P Nascimento",
+      "R Santos",
+      "A Machado",
+      "D Dermeval",
+      "…"
+    ],
+    "year": 2021,
+    "venue": "International conference on intelligent tutoring systems",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:u-x6o8ySG0sC",
+    "featured": false,
+    "citations": 4,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2020-an-evaluation-of-the-gamanalytics-tool",
+    "title": "An Evaluation of the GamAnalytics Tool: Is the Gamification Analytics Model Ready for Teachers?",
+    "authors": [
+      "K Tenório",
+      "D Dermeval",
+      "GC Challco",
+      "B Lemos",
+      "P Nascimento",
+      "R Santos",
+      "…"
+    ],
+    "year": 2020,
+    "venue": "Simpósio Brasileiro de Informática na Educação (SBIE)",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:qjMakFHDy7sC",
+    "featured": true,
+    "citations": 7,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2020-helping-teachers-assist-their-students-in",
+    "title": "Helping teachers assist their students in gamified adaptive educational systems: Towards a gamification analytics tool",
+    "authors": [
+      "K Tenório",
+      "G Chalco Challco",
+      "D Dermeval",
+      "B Lemos",
+      "P Nascimento",
+      "…"
+    ],
+    "year": 2020,
+    "venue": "International conference on artificial intelligence in education",
+    "type": "conference",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:2osOgNQ5qMEC",
+    "featured": true,
+    "citations": 24,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
+  },
+  {
+    "id": "2020-selecao-de-caracteristicas-biologicas-para-prognostico",
+    "title": "Seleção de Características Biológicas para Prognóstico de Câncer: Revisão Sistemática da Literatura",
+    "authors": [
+      "MEA Silva",
+      "VGL Holanda",
+      "RS da Silva",
+      "PVL Severiano",
+      "…"
+    ],
+    "year": 2020,
+    "venue": "Journal of Health Informatics 12",
+    "type": "journal",
+    "doi": "",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J_KfR3QAAAAJ&pagesize=100&citation_for_view=J_KfR3QAAAAJ:d1gkVwhDpl0C",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "",
+      "pt": ""
+    },
+    "source": "scholar"
   }
 ]

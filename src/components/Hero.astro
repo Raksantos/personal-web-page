@@ -1,5 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import profile from '../data/profile.json';
 import ProfileLinks from './ProfileLinks.astro';
 import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
@@ -8,7 +9,9 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 // The avatar is optional: drop a file in public/ and set `avatar` in profile.json.
-const hasAvatar = Boolean(profile.avatar) && existsSync(new URL(`../../public/${profile.avatar}`, import.meta.url));
+// Resolve from the project root, not `import.meta.url`: at build time this module
+// runs from a bundled chunk, so the relative path silently missed public/.
+const hasAvatar = Boolean(profile.avatar) && existsSync(join(process.cwd(), 'public', profile.avatar));
 const initials = profile.name
   .split(/\s+/)
   .filter(Boolean)
