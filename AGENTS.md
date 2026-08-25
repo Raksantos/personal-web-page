@@ -31,6 +31,8 @@ There is no test suite and no linter — `npm run build` is the only check. It t
 
 **The deploy base is load-bearing.** The site lives at `/personal-web-page`, not at a domain root. Every internal href and asset must go through `withBase()` or `pathFor()` from `src/i18n/ui.ts`. A hand-written `/foo` works in dev and 404s in production — this is the single most common way to break the site.
 
+**`experience.json` has no importer.** No source exports it — LinkedIn blocks automated access (HTTP 999) and scraping it breaks their ToS. It is hand-maintained, which also means `refresh:lattes` cannot clobber it.
+
 **`advising.json` is Lattes-only.** Supervisions and examination boards have no Scholar equivalent, so the section on the CV page stays empty until someone exports the Lattes XML and runs `npm run refresh:lattes`. Both that file and `education.json` are written only when the parse yields something, so a failed import never wipes them.
 
 **Import scripts own some fields, humans own others.** `scripts/parse-lattes.mjs` and `scripts/fetch_scholar.py` write into `src/data/`, merging by *normalized title*, so hand-written abstracts, `featured: true` and custom URLs survive a re-import. Entries marked `"source": "manual"` must never have their bibliographic fields clobbered. Scholar is authoritative only for citation counts.

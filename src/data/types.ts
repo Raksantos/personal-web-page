@@ -55,6 +55,17 @@ export interface Metrics {
   i10Index: number | null;
 }
 
+/** A professional or research position. `end: null` means it is current. */
+export interface Experience {
+  id: string;
+  role: I18nText;
+  organization: string;
+  start: number | null;
+  end: number | null;
+  description?: I18nText;
+  source: string;
+}
+
 /** A thesis supervision, or a seat on an examination board. */
 export interface Advising {
   id: string;

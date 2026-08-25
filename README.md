@@ -25,6 +25,7 @@ runtime — no external service is contacted when a visitor loads the page.
 | `projects.json` | Project cards | You |
 | `education.json` | Degrees | Lattes script |
 | `advising.json` | Thesis supervisions and examination boards | Lattes script |
+| `experience.json` | Professional and research positions | You |
 | `metrics.json` | Citations, h-index, i10 | Scholar script |
 
 Prose fields are bilingual objects: `{ "en": "...", "pt": "..." }`. Structural

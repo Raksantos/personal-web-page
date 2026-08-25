@@ -1,0 +1,199 @@
+[
+  {
+    "id": "nees-tech-lead",
+    "role": {
+      "en": "Tech Lead",
+      "pt": "Tech Lead"
+    },
+    "organization": "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)",
+    "start": 2023,
+    "end": null,
+    "source": "manual",
+    "description": {
+      "en": "Leads multidisciplinary teams building national-scale EdTech and GovTech platforms: textbook demand forecasting for PNLD and the SARE educational-works screening system.",
+      "pt": "Lidera times multidisciplinares em plataformas EdTech e GovTech de escala nacional: predição de demanda de livros no PNLD e o SARE, sistema de triagem de obras educacionais."
+    }
+  },
+  {
+    "id": "nees-senior-backend",
+    "role": {
+      "en": "Senior Backend Developer",
+      "pt": "Desenvolvedor Backend Sênior"
+    },
+    "organization": "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)",
+    "start": 2024,
+    "end": 2025,
+    "source": "manual"
+  },
+  {
+    "id": "easy-ai-resident-jfal",
+    "role": {
+      "en": "Resident in Artificial Intelligence and Gamification",
+      "pt": "Residente em Inteligência Artificial e Gamificação"
+    },
+    "organization": "Laboratório de Engenharia e Sistemas (EASY) · Justiça Federal de Alagoas",
+    "start": 2023,
+    "end": 2025,
+    "source": "manual",
+    "description": {
+      "en": "Residency in systems development and AI at the Federal Court of Alagoas (JFAL): machine learning and NLP models to analyse judicial documents and automate processes.",
+      "pt": "Residência em desenvolvimento de sistemas e IA na Justiça Federal de Alagoas (JFAL): modelos de machine learning e PLN para análise de documentos judiciais e automação de processos."
+    }
+  },
+  {
+    "id": "nees-fullstack-data-scientist",
+    "role": {
+      "en": "Full Stack Developer and Data Scientist",
+      "pt": "Desenvolvedor Full Stack e Cientista de Dados"
+    },
+    "organization": "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)",
+    "start": 2022,
+    "end": 2024,
+    "source": "manual",
+    "description": {
+      "en": "Built PNLD Formação, a nationwide training platform for public school teachers, and the predictive model that cut textbook procurement error by 5%.",
+      "pt": "Desenvolveu a PNLD Formação, plataforma nacional de capacitação de professores da rede pública, e o modelo preditivo que reduziu em 5% o erro de aquisição de livros."
+    }
+  },
+  {
+    "id": "nees-undergrad-research",
+    "role": {
+      "en": "Undergraduate Research Fellow",
+      "pt": "Bolsista de Iniciação Científica"
+    },
+    "organization": "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)",
+    "start": 2022,
+    "end": 2023,
+    "source": "manual"
+  },
+  {
+    "id": "easy-fullstack",
+    "role": {
+      "en": "Full Stack Developer",
+      "pt": "Desenvolvedor Full Stack"
+    },
+    "organization": "Laboratório de Engenharia e Sistemas (EASY)",
+    "start": 2021,
+    "end": 2022,
+    "source": "manual",
+    "description": {
+      "en": "Data mining pipelines for collecting, transforming and analysing large data volumes.",
+      "pt": "Pipelines de mineração de dados para coleta, transformação e análise de grandes volumes."
+    }
+  },
+  {
+    "id": "edge-tester-trainee",
+    "role": {
+      "en": "Tester Trainee",
+      "pt": "Trainee de Testes"
+    },
+    "organization": "Centro de Inovação EDGE",
+    "start": 2021,
+    "end": 2021,
+    "source": "manual"
+  },
+  {
+    "id": "ufal-ta-software-project",
+    "role": {
+      "en": "Teaching Assistant — Software Project",
+      "pt": "Monitor de Projeto de Software"
+    },
+    "organization": "Universidade Federal de Alagoas (UFAL)",
+    "start": 2021,
+    "end": 2022,
+    "source": "manual",
+    "description": {
+      "en": "Supported students through practical software projects: modelling, documentation, code review and requirements analysis.",
+      "pt": "Acompanhou alunos em projetos práticos de software: modelagem, documentação, revisão de código e análise de requisitos."
+    }
+  },
+  {
+    "id": "ufal-ta-probability",
+    "role": {
+      "en": "Teaching Assistant — Probability and Statistics",
+      "pt": "Monitor de Probabilidade e Estatística"
+    },
+    "organization": "Universidade Federal de Alagoas (UFAL)",
+    "start": 2021,
+    "end": 2021,
+    "source": "manual"
+  },
+  {
+    "id": "ieee-cs-ufal-vp",
+    "role": {
+      "en": "Vice President",
+      "pt": "Vice-Presidente"
+    },
+    "organization": "IEEE Computer Society — UFAL Student Branch",
+    "start": 2020,
+    "end": 2022,
+    "source": "manual"
+  },
+  {
+    "id": "cpte-researcher",
+    "role": {
+      "en": "Researcher and Developer — GT Smart Clin",
+      "pt": "Pesquisador e Desenvolvedor — GT Smart Clin"
+    },
+    "organization": "Centro de Pesquisa em Tecnologias Emergentes (CPTE)",
+    "start": 2020,
+    "end": 2021,
+    "source": "manual"
+  },
+  {
+    "id": "seduc-al-it-intern",
+    "role": {
+      "en": "IT Intern",
+      "pt": "Estagiário de TI"
+    },
+    "organization": "Secretaria de Estado da Educação de Alagoas",
+    "start": 2020,
+    "end": 2020,
+    "source": "manual"
+  },
+  {
+    "id": "nees-researcher-pibic",
+    "role": {
+      "en": "Researcher — PIBIC scholarship",
+      "pt": "Pesquisador — Bolsista PIBIC"
+    },
+    "organization": "Núcleo de Excelência em Tecnologias Sociais (NEES/UFAL)",
+    "start": 2019,
+    "end": 2021,
+    "source": "manual",
+    "description": {
+      "en": "Gamification and open learner models for adaptive educational systems; the work produced published articles and registered software patents.",
+      "pt": "Gamificação e open learner models para sistemas educacionais adaptativos; o trabalho resultou em artigos publicados e patentes de software registradas."
+    }
+  },
+  {
+    "id": "ifal-embedded-intern",
+    "role": {
+      "en": "Intern — Embedded Computing",
+      "pt": "Estagiário — Computação Embarcada"
+    },
+    "organization": "Instituto Federal de Alagoas (IFAL)",
+    "start": 2017,
+    "end": 2018,
+    "source": "manual",
+    "description": {
+      "en": "Developed firmware for a dendrometer, an environmental measurement device, including sensor integration and communication protocols.",
+      "pt": "Desenvolveu firmware para um dendrômetro, dispositivo de medição ambiental, incluindo integração de sensores e protocolos de comunicação."
+    }
+  },
+  {
+    "id": "ifal-ta-algorithms",
+    "role": {
+      "en": "Teaching Assistant — Algorithms",
+      "pt": "Monitor de Algoritmos"
+    },
+    "organization": "Instituto Federal de Alagoas (IFAL)",
+    "start": 2016,
+    "end": 2017,
+    "source": "manual",
+    "description": {
+      "en": "Monitor for the Algorithms and Introduction to Programming Logic course in the IT technical programme.",
+      "pt": "Monitor das disciplinas de Algoritmos e Introdução à Lógica de Programação no curso técnico de Informática."
+    }
+  }
+]
