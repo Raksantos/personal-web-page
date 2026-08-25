@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "id": "2026-board-classificacao-automatica-de-videos-curtos",
+    "kind": "board",
+    "level": {
+      "en": "Undergraduate thesis (TCC)",
+      "pt": "TCC (graduação)"
+    },
+    "title": "Classificação Automática de Vídeos Curtos sobre Anorexia e Bulimia com Validação por Concordância de Especialistas",
+    "student": "Maria Fernanda Ribeiro Bernardes Pinto Costa",
+    "institution": "Universidade Federal de Alagoas — Engenharia de Computação",
+    "year": 2026,
+    "status": "completed",
+    "source": "manual"
+  },
+  {
+    "id": "2025-supervision-analise-de-desempenho-de-modelos",
+    "kind": "supervision",
+    "level": {
+      "en": "Undergraduate thesis (TCC)",
+      "pt": "TCC (graduação)"
+    },
+    "title": "Análise de Desempenho de Modelos de Machine Learning para Reconhecimento de Gestos Manuais a partir de Sinais Eletromiográficos",
+    "student": "Lucas Lemos Cerqueira de Freitas",
+    "institution": "Universidade Federal de Alagoas — Engenharia de Computação",
+    "year": 2025,
+    "status": "completed",
+    "source": "manual"
+  },
+  {
+    "id": "2025-supervision-aprendizado-de-maquina-para-classificacao",
+    "kind": "supervision",
+    "level": {
+      "en": "Undergraduate thesis (TCC)",
+      "pt": "TCC (graduação)"
+    },
+    "title": "Aprendizado de Máquina para Classificação e Categorização Automática de Vídeos de Depressão e Ansiedade em Redes Sociais",
+    "student": "Gabriel Lucas Bento Germano",
+    "institution": "Universidade Federal de Alagoas — Engenharia de Computação",
+    "year": 2025,
+    "status": "completed",
+    "source": "manual"
+  },
+  {
+    "id": "2025-board-analise-de-desempenho-de-lda",
+    "kind": "board",
+    "level": {
+      "en": "Undergraduate thesis (TCC)",
+      "pt": "TCC (graduação)"
+    },
+    "title": "Análise de Desempenho de LDA e SVM no Reconhecimento de Gestos Manuais a partir de Sinais Eletromiográficos (EMG)",
+    "student": "Ana Maria Cardoso Wagner",
+    "institution": "Universidade Federal de Alagoas — Engenharia de Computação",
+    "year": 2025,
+    "status": "completed",
+    "source": "manual"
+  }
+]

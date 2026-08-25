@@ -67,6 +67,13 @@ function advisingMeta(item: Advising): string {
                 {item.institution}
                 {period(item) && <> · {period(item)}</>}
               </p>
+              {item.title && <p class="thesis">{item.title}</p>}
+              {item.advisor && (
+                <p class="muted">
+                  {t('cv.advisor')}: {item.advisor}
+                  {item.coadvisor && <> · {t('cv.coadvisor')}: {item.coadvisor}</>}
+                </p>
+              )}
             </li>
           ))}
         </ul>
@@ -123,6 +130,12 @@ function advisingMeta(item: Advising): string {
   .degree {
     margin: 0;
     font-weight: 500;
+  }
+
+  .thesis {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    font-style: italic;
   }
 
   .timeline p.muted {

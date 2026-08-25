@@ -1,9 +1,49 @@
 [
   {
-    "degree": { "en": "PhD in Computer Science", "pt": "Doutorado em Ciência da Computação" },
-    "institution": "",
-    "start": null,
+    "degree": {
+      "en": "PhD — Computer Science (in progress)",
+      "pt": "Doutorado — Ciência da Computação (em andamento)"
+    },
+    "institution": "Universidade Federal de Minas Gerais (UFMG) — PPGCC",
+    "start": 2025,
     "end": null,
+    "title": "",
+    "advisor": "João Guilherme Maia de Menezes",
+    "source": "manual"
+  },
+  {
+    "degree": {
+      "en": "MSc — Informatics",
+      "pt": "Mestrado — Informática"
+    },
+    "institution": "Universidade Federal de Alagoas (UFAL) — PPGI",
+    "start": 2023,
+    "end": 2024,
+    "title": "AI-Driven Actigraphy Data Reconstruction",
+    "advisor": "Thiago Damasceno Cordeiro",
+    "coadvisor": "Tiago Gomes de Andrade",
+    "source": "manual"
+  },
+  {
+    "degree": {
+      "en": "BSc — Computer Science",
+      "pt": "Graduação — Ciência da Computação"
+    },
+    "institution": "Universidade Federal de Alagoas (UFAL)",
+    "start": 2019,
+    "end": 2023,
+    "title": "Classifying Vascular Age based on Brazilian Reference Values: A Bayes' Theorem and Least Squares approach",
+    "advisor": "Thiago Damasceno Cordeiro",
+    "source": "manual"
+  },
+  {
+    "degree": {
+      "en": "Technical diploma in Informatics (integrated secondary education)",
+      "pt": "Técnico em Informática (integrado ao Ensino Médio)"
+    },
+    "institution": "Instituto Federal de Alagoas (IFAL)",
+    "start": 2015,
+    "end": 2018,
     "source": "manual"
   }
 ]

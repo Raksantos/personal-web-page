@@ -74,5 +74,9 @@ export interface Education {
   institution: string;
   start: number | null;
   end: number | null;
+  /** Thesis/dissertation title, when the degree has one. */
+  title?: string;
+  advisor?: string;
+  coadvisor?: string;
   source: string;
 }

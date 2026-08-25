@@ -180,11 +180,20 @@ writeFileSync(publicationsPath, `${JSON.stringify(merged, null, 2)}\n`, 'utf-8')
 
 const formation = cv['DADOS-GERAIS']?.['FORMACAO-ACADEMICA-TITULACAO'] ?? {};
 const degreeLabels = {
+  'ENSINO-MEDIO-SEGUNDO-GRAU': { en: 'Secondary / technical education', pt: 'Ensino Médio / Técnico' },
   'GRADUACAO': { en: 'BSc', pt: 'Graduação' },
   'ESPECIALIZACAO': { en: 'Specialization', pt: 'Especialização' },
   'MESTRADO': { en: 'MSc', pt: 'Mestrado' },
   'DOUTORADO': { en: 'PhD', pt: 'Doutorado' },
   'POS-DOUTORADO': { en: 'Postdoc', pt: 'Pós-doutorado' },
+};
+
+/** First own attribute whose name matches, e.g. NOME-COMPLETO-DO-ORIENTADOR. */
+const pickAttr = (node, pattern) => {
+  const key = Object.keys(node ?? {}).find(
+    (name) => name.startsWith('@') && pattern.test(name.slice(1)) && String(node[name]).trim(),
+  );
+  return key ? String(node[key]).trim() : '';
 };
 
 const education = [];
@@ -199,6 +208,9 @@ for (const [tag, label] of Object.entries(degreeLabels)) {
       institution: attr(node, 'NOME-INSTITUICAO'),
       start: toYear(attr(node, 'ANO-DE-INICIO')) || null,
       end: toYear(attr(node, 'ANO-DE-CONCLUSAO')) || null,
+      title: pickAttr(node, /TITULO-D[AO]-(DISSERTACAO|TESE)|^TITULO$/),
+      advisor: pickAttr(node, /NOME-COMPLETO-DO-ORIENTADOR/),
+      coadvisor: pickAttr(node, /NOME-COMPLETO-DO-CO-?ORIENTADOR/),
       source: 'lattes',
     });
   }
