@@ -92,6 +92,31 @@
     "source": "scholar"
   },
   {
+    "id": "2025-parameter-estimation-of-the-equivalent-circuit",
+    "title": "Parameter Estimation of the Equivalent Circuit Model of the Human Cardiovascular System System Equivalent Circuit Model Using Deep Learning",
+    "authors": [
+      "J Leandro",
+      "G Germano",
+      "T Cordeiro",
+      "MFHM da Silva",
+      "MF Costa",
+      "RS da Silva",
+      "R Siqueira"
+    ],
+    "year": 2025,
+    "venue": "Simpósio Brasileiro de Automação Inteligente (SBAI)",
+    "type": "conference",
+    "doi": "10.29327/1842969.1-423",
+    "url": "https://ojs.sba.org.br/index.php/sbai/article/view/5506",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "Heart transplantation remains the best option for severe heart disease, but Ventricular Assist Devices (VADs) have been successfully used to support the cardiovascular system (CVS). Lumped-parameter models enable hemodynamic variable (HV) simulations, aiding performance analysis and control system tuning. However, parameter estimation requires clinical data, often unavailable non-invasively. This study explores estimating a cardiovascular model using only systemic arterial pressure obtained non-invasively. Deep learning models were trained on a synthetic dataset. Sensitivity analysis revealed weak correlations between pressure and some parameters, impairing estimation and indicating the need for additional HVs. Some parameters had negligible influence, limiting patient-specific estimation.",
+      "pt": ""
+    },
+    "source": "manual"
+  },
+  {
     "id": "2025-towards-actigraphy-data-reconstruction-exploring-machine",
     "title": "Towards Actigraphy Data Reconstruction: Exploring Machine Learning Methods",
     "authors": [
