@@ -14,9 +14,9 @@
     "refresh:scholar": "python3 scripts/fetch_scholar.py"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.2.6",
-    "fast-xml-parser": "^5.0.0"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "fast-xml-parser": "^5.12.1"
   },
   "allowScripts": {
     "esbuild": true

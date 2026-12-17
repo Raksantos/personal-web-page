@@ -1,5 +1,52 @@
 [
   {
+    "id": "2026-using-artificial-intelligence-for-classifying-audiovisual",
+    "title": "Using Artificial Intelligence for classifying audiovisual content about Mental Health on online social networks: A methodological study",
+    "authors": [
+      "G Germano",
+      "A Silva",
+      "S Gonzaga",
+      "R Silva",
+      "JCA Da Costa",
+      "L Freires",
+      "T Cordeiro"
+    ],
+    "year": 2026,
+    "venue": "Frontiers in Psychology",
+    "type": "journal",
+    "doi": "10.3389/fpsyg.2026.1963844",
+    "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1963844/abstract",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "Short mental health videos on Instagram Reels and TikTok reach large audiences with little quality control, creating a need for reproducible monitoring tools. Here we present an end-to-end pipeline for classifying audiovisual mental health content, paired with an evaluation protocol built for the small expert-labeled datasets common in this area. Videos are gathered with a mobile crawler, screened with a pretrained acoustic model to isolate spoken dialogue, and transcribed. Nine psychology specialists labeled the transcripts as 'Useful', 'Misleading', 'Personal Experience', or 'Others', with inter-rater agreement measured via Fleiss' Kappa. As a proof of concept focused on Anxiety Disorder, 200 crawled videos yielded 27 usable labeled transcripts. We compared lexical (TF-IDF) and semantic (BERTimbau, MPNet, E5) representations across four classical classifiers, testing each with and without synthetic augmentation via Generative Adversarial Networks (GANs), embedding interpolation (SMOTE, mixup), and an instruction-tuned Large Language Model (LLM); we also tested the LLM directly as a classifier. We estimated performance through repeated stratified group cross-validation: synthetic samples were generated strictly within each training fold, test folds contained only original videos, and model selection was nested. The full procedure achieved a macro F1 of 0.486±0.168 (versus 0.223 for a majority-class baseline) and selected LLM-augmented configurations in every fold, most frequently E5 embeddings with Logistic Regression. The best single configuration (unaugmented E5, 0.622) serves only as an optimistic upper bound. Removing synthetic data or excluding LLMs altogether lowered macro F1 to 0.418 and 0.419, though neither drop was statistically significant. In this low-resource regime, the LLM was more effective as a data generator than as a direct classifier (0.389); GANs collapsed onto a handful of training videos, and transcript length alone scored 0.402, exposing a structural shortcut that LLM augmentation helped counteract. The pipeline, protocol, and code offer a reproducible baseline for larger studies.",
+      "pt": ""
+    },
+    "source": "manual"
+  },
+  {
+    "id": "2026-a-multi-agent-system-for-detection",
+    "title": "A Multi-Agent System for Detection and Prioritization of Research Gaps in Scientific Literature",
+    "authors": [
+      "R Silva",
+      "B Lemos",
+      "B Falcucci",
+      "G Maia"
+    ],
+    "year": 2026,
+    "venue": "Workshop-Escola de Sistemas de Agentes, seus Ambientes e Aplicações (WESAAC)",
+    "type": "conference",
+    "doi": "10.5753/wesaac.2026.32053",
+    "url": "https://sol.sbc.org.br/index.php/wesaac/article/view/45243",
+    "featured": false,
+    "citations": 0,
+    "abstract": {
+      "en": "Identifying promising research gaps remains a significant challenge in scientific research. As the volume of published literature increases, determining which questions remain unresolved and which approaches have been previously explored becomes more complex. This study introduces a multi-agent system designed to detect and prioritize candidate research gaps from either a research theme or a corpus of scientific papers. The system systematically maps the literature, identifies evidence-based research opportunities, evaluates their feasibility, and generates a prioritized report to support researchers during the literature review process. Instead of relying on a single language model, the workflow is divided into specialized components with clearly defined responsibilities. Deterministic modules handle tasks such as resource retrieval and ranking, while large language model (LLM)-based agents handle tasks requiring semantic interpretation, including evidence synthesis, classification, and critique. Candidate gaps are identified from two independent sources of evidence: infrequent but meaningful associations between scientific concepts extracted from an entity cooccurrence graph, and explicit statements of limitations or future work reported by original authors. Each candidate is linked to the corresponding supporting passages, assigned a confidence level, and excluded if the available evidence is insufficient. Experiments conducted on three literature corpora demonstrate that 90% of the reported candidates are supported by verbatim evidence extracted from the source documents. In contrast, a single-prompt baseline produces no evidence-grounded suggestions and generates more generic or trivial recommendations. Although the proposed system identifies fewer candidates, the resulting reports offer higher precision and greater traceability.",
+      "pt": ""
+    },
+    "source": "manual"
+  },
+  {
     "id": "2026-deep-reinforcement-learning-for-quadruped-locomotion",
     "title": "Deep Reinforcement Learning for Quadruped Locomotion in Genesis: A Comparative Study of PPO, SAC, and TD3 in Irregular Terrains",
     "authors": [
@@ -69,7 +116,7 @@
   },
   {
     "id": "2025-a-computational-approach-to-feature-selection",
-    "title": "A Computational Approach to Feature Selection and Enrollment Forecasting in Brazilian Schoo",
+    "title": "A Computational Approach to Feature Selection and Enrollment Forecasting in Brazilian Schools",
     "authors": [
       "L SILVA",
       "G OLIVEIRA",

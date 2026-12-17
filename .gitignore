@@ -23,3 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 graphify-out/
+# personal documents (not part of the site)
+Eventos-*/
+TabeladepontosRSC-preenchida.xls
+TabeladepontosRSC-preenchida.xlsx
+TabeladepontosdoRSC..xls
