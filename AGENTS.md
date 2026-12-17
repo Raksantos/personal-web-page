@@ -15,7 +15,7 @@ npm run refresh:scholar      # needs `pip install scholarly`, must run from a re
 
 Dev server listens on `http://localhost:4321/personal-web-page` — the bare `/` is a 404 by design.
 
-Node `>=22.12` (`package.json` engines); CI pins exactly `22.12`. A local Node older than that builds differently from the deploy.
+Node `>=22.23.4` (`package.json` engines, the floor Astro 7.5 sets); CI pins exactly `24.12`. Generate `package-lock.json` with the npm that ships with that Node (npm 11): an older npm writes a lockfile that `npm ci` in CI rejects as out of sync.
 
 There is no test suite and no linter — `npm run build` is the only check. It typechecks the `.astro` frontmatter and fails on a broken route or data shape.
 
