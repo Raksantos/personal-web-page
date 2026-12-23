@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import { pathFor, useTranslations } from '../i18n/ui';
+
+// The host serves this one file for every unknown URL, in either language.
+const langs = ['pt', 'en'] as const;
+---
+
+<Base title="404">
+  {
+    langs.map((lang) => {
+      const t = useTranslations(lang);
+      return (
+        <section class="section" lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+          <h1>{t('notFound.title')}</h1>
+          <p class="muted">{t('notFound.text')}</p>
+          <Button href={pathFor('home', lang)}>{t('notFound.home')}</Button>
+        </section>
+      );
+    })
+  }
+</Base>

@@ -1,4 +1,6 @@
 ---
+import About from '../About.astro';
+import Doors from '../Doors.astro';
 import Hero from '../Hero.astro';
 import MetricsBar from '../MetricsBar.astro';
 import PublicationList from '../PublicationList.astro';
@@ -17,20 +19,23 @@ const featuredPublications = (
     ? allPublications.filter((p) => p.featured)
     : [...allPublications].sort((a, b) => b.year - a.year)
 ).slice(0, 3);
-
 ---
 
 <Hero />
-<MetricsBar />
+<Doors />
+<About />
 
-{
-  featuredPublications.length > 0 && (
-    <section class="section">
-      <div class="section-head">
-        <h2>{t('section.featuredPublications')}</h2>
-        <a href={pathFor('publications', lang)}>{t('action.seeAll')} →</a>
-      </div>
-      <PublicationList publications={featuredPublications} />
-    </section>
-  )
-}
+<div class="wrap">
+  {
+    featuredPublications.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>{t('section.featuredPublications')}</h2>
+          <a href={pathFor('publications', lang)}>{t('action.seeAll')} →</a>
+        </div>
+        <PublicationList publications={featuredPublications} />
+      </section>
+    )
+  }
+  <MetricsBar />
+</div>

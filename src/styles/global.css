@@ -1,35 +1,85 @@
+@import '@fontsource-variable/gabarito/wght.css';
+@import '@fontsource-variable/nunito-sans/wght.css';
+
+/* Base.astro resolves the theme (stored choice, else system) into
+   html[data-theme] before first paint. Without JS the site stays light. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --bg: #fbfaf8;
+  --bg: #fffaf0;
   --bg-elev: #ffffff;
-  --fg: #16181d;
-  --fg-muted: #5c6270;
-  --fg-subtle: #868d9c;
-  --border: #e3e1dc;
-  --accent: #1f5f8b;
-  --accent-soft: #e8f0f6;
-  --tag-bg: #efedea;
+  --fg: #17232b;
+  --fg-muted: #46565f;
+  --fg-subtle: #5a6a72;
+  --border: #dcd8cb;
+  --accent: #0f5266;
+  --accent-strong: #0a3b4a;
+  --accent-soft: #dff1f3;
+  --on-accent: #ffffff;
+  --tag-bg: #ece9df;
+  --focus: #e0603f;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  /* Colour fields */
+  --sky: #8fd6dd;
+  --sky-shade: #7ac9d1;
+  --desk: #fffaf0;
+  --deep: #0f5266;
+  --deep-hover: #1a667d;
+  --sand: #f9dc94;
 
+  /* Same in both themes: always paired with --ink text */
+  --ink: #17232b;
+  --sun-solid: #f6b83c;
+  --coral-solid: #f08a6b;
+  --sky-solid: #8fd6dd;
+
+  --font-sans: 'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --text-sm: 0.9rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --shadow: 0 8px 24px rgb(10 40 50 / 16%);
   --measure: 68ch;
-  --radius: 10px;
+  --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14161a;
-    --bg-elev: #1b1e24;
-    --fg: #e9eaee;
-    --fg-muted: #a6adba;
-    --fg-subtle: #7b8394;
-    --border: #2a2e36;
-    --accent: #6fb3e0;
-    --accent-soft: #1e2a34;
-    --tag-bg: #252932;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #10191e;
+  --bg-elev: #18242a;
+  --fg: #edf1ef;
+  --fg-muted: #b3c0c4;
+  --fg-subtle: #94a4a9;
+  --border: #2c3b42;
+  --accent: #8fd6dd;
+  --accent-strong: #b5e6ea;
+  --accent-soft: #1b343c;
+  --on-accent: #10191e;
+  --tag-bg: #25343b;
+  --focus: #f08a6b;
+
+  --sky: #17414c;
+  --sky-shade: #1f4f5b;
+  --desk: #c9c2b2;
+  --deep: #0c2f3a;
+  --deep-hover: #17414c;
+  --sand: #33290f;
+  --shadow: none;
 }
 
 *,
@@ -43,7 +93,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: var(--text-md);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,15 +101,15 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
   margin: 0 0 0.4em;
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); }
-h2 { font-size: 1.4rem; }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
 h3 { font-size: 1.08rem; }
 
 p { margin: 0 0 1em; }
@@ -82,7 +132,7 @@ ul { padding-left: 1.1em; }
 .prose { max-width: var(--measure); }
 
 .section {
-  padding-block: 2.5rem;
+  padding-block: var(--space-7);
   border-top: 1px solid var(--border);
 }
 
@@ -94,14 +144,6 @@ ul { padding-left: 1.1em; }
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-}
-
-.eyebrow {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-  margin-bottom: 0.4rem;
 }
 
 .muted { color: var(--fg-muted); }
@@ -118,7 +160,7 @@ ul { padding-left: 1.1em; }
 .tag {
   background: var(--tag-bg);
   color: var(--fg-muted);
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 0.15rem 0.65rem;
   font-size: 0.8rem;
   white-space: nowrap;
@@ -144,7 +186,7 @@ ul { padding-left: 1.1em; }
   display: inline-block;
   border: 1px solid var(--border);
   background: var(--bg-elev);
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 0.3rem 0.85rem;
   font-size: 0.9rem;
   text-decoration: none;
@@ -171,6 +213,76 @@ ul { padding-left: 1.1em; }
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* Course and lesson pages: lesson menu beside the content, below it on phones. */
+.with-sidebar {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 0 var(--space-7);
+}
+
+.with-sidebar > aside { padding-top: var(--space-7); }
+
+@media (max-width: 860px) {
+  .with-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .with-sidebar > aside { order: 1; padding-top: 0; }
+}
+
+/* Rendered Markdown (course syllabus and lesson notes). */
+.content { max-width: var(--measure); }
+.content > :first-child { margin-top: 0; }
+.content h2 { margin-top: var(--space-6); }
+.content h3 { margin-top: var(--space-5); font-size: var(--text-lg); }
+.content img { max-width: 100%; height: auto; border-radius: var(--radius); }
+
+.content blockquote {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+  color: var(--fg-muted);
+}
+
+.content table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-block: var(--space-5);
+  font-size: 0.95rem;
+}
+
+.content :is(th, td) {
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  text-align: left;
+}
+
+.content :not(pre) > code {
+  background: var(--tag-bg);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.content code { font-family: var(--font-mono); font-size: 0.88em; }
+
+.content pre {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  line-height: 1.55;
+}
+
+.content math[display='block'] {
+  margin-block: var(--space-5);
+  overflow-x: auto;
+}
+
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }

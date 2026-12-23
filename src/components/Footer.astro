@@ -10,15 +10,16 @@ const year = new Date().getFullYear();
 <footer>
   <div class="wrap inner">
     <span>© {year} {profile.name}</span>
-    <span class="muted">{t('footer.builtWith')}</span>
+    <span>{t('footer.builtWith')}</span>
   </div>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--border);
+    background: #17232b;
+    color: #fff;
     margin-top: 3rem;
-    padding-block: 1.5rem;
+    padding-block: 1.75rem;
     font-size: 0.88rem;
   }
 

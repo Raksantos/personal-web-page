@@ -1,12 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { mathPlugin } from './src/lib/satteri-math.mjs';
 
-// Repo is Raksantos/personal-web-page (not Raksantos.github.io), so the site is
-// served from a subpath. Every internal link/asset must go through `base`.
+// Defaults target GitHub Pages, which serves this repo from a subpath. The VPS
+// build overrides both: SITE_URL=https://rodrigosantos.dev SITE_BASE=/
+// Either way, every internal link/asset must go through `base`.
 export default defineConfig({
-  site: 'https://raksantos.github.io',
-  base: '/personal-web-page',
+  site: process.env.SITE_URL ?? 'https://raksantos.github.io',
+  base: process.env.SITE_BASE ?? '/personal-web-page',
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'en',
@@ -14,6 +17,15 @@ export default defineConfig({
     routing: {
       prefixDefaultLocale: false,
     },
+  },
+  markdown: {
+    // Only `$$…$$` is math: a single `$` would swallow prices (R$ 10) and
+    // spreadsheet references ($A$1), both common in the lessons.
+    processor: satteri({
+      features: { math: { singleDollarTextMath: false } },
+      mdastPlugins: [mathPlugin],
+    }),
+    shikiConfig: { themes: { light: 'github-light-default', dark: 'github-dark-default' } },
   },
   integrations: [sitemap()],
 });
