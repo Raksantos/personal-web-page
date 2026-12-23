@@ -1,0 +1,175 @@
+---
+import { render } from 'astro:content';
+import Badge from '../ui/Badge.astro';
+import Breadcrumb from '../ui/Breadcrumb.astro';
+import Button from '../ui/Button.astro';
+import CourseNav from '../courses/CourseNav.astro';
+import LessonList from '../courses/LessonList.astro';
+import MaterialList from '../courses/MaterialList.astro';
+import { formatDate, getLessons, type Course } from '../../lib/courses';
+import { getLangFromUrl, pathFor, useTranslations } from '../../i18n/ui';
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const { data } = course;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Lessons and course details exist in Portuguese only; English gets the summary.
+const isPt = lang === 'pt';
+const lessons = await getLessons(course);
+const { Content } = await render(course);
+
+const facts = [
+  { label: t('course.year'), value: String(data.year) },
+  { label: t('course.class'), value: data.class },
+  { label: t('course.workload'), value: data.workload },
+].filter((fact) => fact.value);
+---
+
+<div class:list={{ 'with-sidebar': isPt && lessons.length > 0 }}>
+  {isPt && lessons.length > 0 && <aside><CourseNav course={course} lessons={lessons} /></aside>}
+  <div>
+<section class="section">
+  <Breadcrumb
+    items={[{ label: t('courses.title'), href: pathFor('courses', lang) }, { label: data.title[lang] }]}
+  />
+  <p class="badges">
+    <Badge tone={data.status === 'current' ? 'accent' : 'neutral'}>{t(`courses.${data.status}`)}</Badge>
+    {data.draft && <Badge>{t('courses.draft')}</Badge>}
+  </p>
+  <h1>{data.title[lang]}</h1>
+  <p class="lead prose">{data.summary[lang]}</p>
+  <dl class="facts">
+    {facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+  </dl>
+  {
+    !isPt && (
+      <>
+        <p class="muted">{t('courses.ptOnly')}</p>
+        <Button href={pathFor('courses', 'pt', course.id)}>{t('courses.goToPt')}</Button>
+      </>
+    )
+  }
+</section>
+
+{
+  isPt && (
+    <>
+      {data.notices.length > 0 && (
+        <section class="section">
+          <h2>Avisos</h2>
+          <ul class="rows">
+            {[...data.notices].sort((a, b) => +b.date - +a.date).map((notice) => (
+              <li><span>{formatDate(notice.date)}</span><span>{notice.text}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section class="section">
+        <h2>Aulas</h2>
+        {lessons.length > 0
+          ? <LessonList course={course} lessons={lessons} />
+          : <p class="muted">Nenhuma aula publicada ainda.</p>}
+      </section>
+      {data.materials.length > 0 && (
+        <section class="section"><h2>Materiais de apoio</h2><MaterialList materials={data.materials} /></section>
+      )}
+      {course.body?.trim() && (
+        <section class="section"><h2>Ementa</h2><div class="content"><Content /></div></section>
+      )}
+      {data.schedule.length > 0 && (
+        <section class="section">
+          <h2>Horários</h2>
+          <ul class="rows">
+            {data.schedule.map((slot) => (
+              <li><span>{slot.day}</span><span>{[slot.time, slot.room].filter(Boolean).join(' · ')}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {data.calendar.length > 0 && (
+        <section class="section">
+          <h2>Cronograma</h2>
+          <ul class="rows">
+            {data.calendar.map((item) => (
+              <li><span>{formatDate(item.date)}</span><span>{item.topic}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {data.assessment.length > 0 && (
+        <section class="section">
+          <h2>Avaliação</h2>
+          <ul class="rows">
+            {data.assessment.map((item) => (
+              <li>
+                <span>{item.weight ?? '–'}</span>
+                <span>{item.name}{item.date && ` · ${formatDate(item.date)}`}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {data.bibliography.length > 0 && (
+        <section class="section">
+          <h2>Bibliografia</h2>
+          <ul class="prose">{data.bibliography.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )}
+    </>
+  )
+}
+  </div>
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    margin: var(--space-5) 0;
+  }
+
+  dt {
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--measure);
+  }
+
+  .rows li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .rows li > :first-child {
+    color: var(--fg-muted);
+  }
+</style>

@@ -1,5 +1,16 @@
 [
   {
+    "id": "ifal-professor-ebtt",
+    "role": {
+      "en": "Professor of Informatics",
+      "pt": "Professor de Informática"
+    },
+    "organization": "Instituto Federal de Alagoas (IFAL) · Campus Piranhas",
+    "start": 2027,
+    "end": null,
+    "source": "manual"
+  },
+  {
     "id": "nees-tech-lead",
     "role": {
       "en": "Tech Lead",
@@ -26,6 +37,28 @@
     "source": "manual"
   },
   {
+    "id": "easy-dmc",
+    "role": {
+      "en": "Software Engineer",
+      "pt": "Engenheiro de Software"
+    },
+    "organization": "Laboratório de Engenharia e Sistemas (EASY) · DMC",
+    "start": 2026,
+    "end": null,
+    "source": "manual"
+  },
+  {
+    "id": "easy-cpqd",
+    "role": {
+      "en": "Software Engineer",
+      "pt": "Engenheiro de Software"
+    },
+    "organization": "Laboratório de Engenharia e Sistemas (EASY) · CPQD",
+    "start": 2026,
+    "end": 2026,
+    "source": "manual"
+  },
+  {
     "id": "easy-ai-resident-jfal",
     "role": {
       "en": "Resident in Artificial Intelligence and Gamification",
@@ -33,7 +66,7 @@
     },
     "organization": "Laboratório de Engenharia e Sistemas (EASY) · Justiça Federal de Alagoas",
     "start": 2023,
-    "end": 2025,
+    "end": 2026,
     "source": "manual",
     "description": {
       "en": "Residency in systems development and AI at the Federal Court of Alagoas (JFAL): machine learning and NLP models to analyse judicial documents and automate processes.",

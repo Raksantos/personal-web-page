@@ -101,3 +101,40 @@ it works locally and 404s in production.
 The CV is split in two: `/cv` is the academic record (education, patents,
 supervisions, examination boards, Lattes link) and `/resume` is the professional
 one (positions held, PDF download).
+
+## Resume PDF
+
+The download on the resume page is `public/RodrigoSantosSilva-CV.pdf`, generated from
+`resume/resume.html`. Edit the HTML and run `npm run resume` (needs Google Chrome).
+The file is public: keep home address and phone number out of it.
+
+## Disciplinas e aulas
+
+Cada disciplina é uma pasta em `src/content/courses/`; o nome da pasta vira o endereço.
+
+```
+src/content/courses/informatica-aplicada/
+  index.md                 # dados da disciplina; o corpo é a ementa
+  lessons/planilhas.md     # uma aula: /pt/disciplinas/informatica-aplicada/planilhas
+```
+
+**Publicar uma aula:** crie o arquivo em `lessons/` e dê push em `main` (ou edite direto pelo site do GitHub). O deploy é automático; se algo estiver errado, ele para e a versão anterior continua no ar.
+
+```markdown
+---
+title: "Planilhas: fórmulas"
+order: 2                   # posição na lista
+summary: Uma frase sobre a aula.
+date: 2026-03-09           # opcional, sem aspas
+draft: true                # opcional: só aparece no `astro dev`
+materials:                 # opcional
+  - { title: Slides, kind: slides, url: aulas/planilhas.pdf }   # arquivo em public/aulas/
+  - { title: Vídeo, kind: video, url: "https://..." }
+---
+
+Notas em Markdown. Fórmulas entre `$$`.
+```
+
+`kind`: `slides`, `exercise`, `video`, `reading`, `file` ou `link`. Todos os campos de disciplina estão em `src/content/courses/exemplo/`, que nunca é publicado.
+
+O repositório é público: rascunhos ficam visíveis no GitHub. Não coloque gabaritos, notas nem dados de alunos.

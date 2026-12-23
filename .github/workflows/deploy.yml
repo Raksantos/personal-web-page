@@ -1,5 +1,7 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
+# Publishes main. With the repository variable VPS_DEPLOY=true, the site goes to
+# the VPS and GitHub Pages only redirects there; otherwise Pages serves the site.
 on:
   push:
     branches: [main]
@@ -7,32 +9,74 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Let a running deploy finish; queue at most one more.
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  vps:
+    if: vars.VPS_DEPLOY == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://rodrigosantos.dev
+      SITE_BASE: /
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24.12
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run check
+      - name: Send to the VPS
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # On the VPS this key can only run infra/receive-site.sh.
+          tar -cz -C dist . | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes "site@$HOST"
+
+  pages-build:
+    needs: vps
+    # Runs when the VPS job succeeded or was skipped, never after it failed.
+    if: ${{ !cancelled() && needs.vps.result != 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.12
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - if: vars.VPS_DEPLOY == 'true'
+        run: node scripts/redirect-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
-  deploy:
-    needs: build
+  pages-deploy:
+    needs: pages-build
+    if: ${{ !cancelled() && needs.pages-build.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

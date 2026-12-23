@@ -1,0 +1,47 @@
+---
+import { getLangFromUrl, pathFor, routeKeyFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const current = routeKeyFromUrl(Astro.url);
+const tabs = [
+  { key: 'cv', label: t('cv.tab') },
+  { key: 'resume', label: t('resume.tab') },
+] as const;
+---
+
+<nav aria-label={t('nav.cv')}>
+  {
+    tabs.map(({ key, label }) => (
+      <a href={pathFor(key, lang)} aria-current={current === key ? 'page' : undefined}>{label}</a>
+    ))
+  }
+</nav>
+
+<style>
+  nav {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: var(--space-5);
+    padding: 4px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+  }
+
+  a {
+    padding: 0.5rem 1.1rem;
+    border-radius: 9px;
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a[aria-current] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

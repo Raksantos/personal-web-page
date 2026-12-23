@@ -1,0 +1,29 @@
+# Installed at /srv/sites/ on the VPS and imported by the main Caddyfile.
+rodrigosantos.dev {
+	root * /srv/www/rodrigosantos.dev/current
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=2592000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Astro puts a content hash in these file names.
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@other not path /_astro/*
+	header @other Cache-Control no-cache
+
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.rodrigosantos.dev {
+	redir https://rodrigosantos.dev{uri} permanent
+}

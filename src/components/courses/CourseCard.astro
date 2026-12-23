@@ -1,0 +1,31 @@
+---
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import type { Course } from '../../lib/courses';
+import { getLangFromUrl, pathFor, useTranslations } from '../../i18n/ui';
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const { data } = course;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Card tone={data.status === 'current' ? 'sun' : 'sky'} title={data.title[lang]} href={pathFor('courses', lang, course.id)}>
+  <div slot="top" class="badges">
+    <Badge tone={data.status === 'current' ? 'accent' : 'neutral'}>{t(`courses.${data.status}`)}</Badge>
+    <Badge>{data.year}</Badge>
+    {data.draft && <Badge>{t('courses.draft')}</Badge>}
+  </div>
+  <p class="muted">{data.summary[lang]}</p>
+</Card>
+
+<style>
+  .badges {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+</style>

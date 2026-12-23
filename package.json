@@ -8,15 +8,21 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "node scripts/check-dist.mjs",
+    "resume": "google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/RodrigoSantosSilva-CV.pdf resume/resume.html",
     "preview": "astro preview",
     "astro": "astro",
     "refresh:lattes": "node scripts/parse-lattes.mjs",
     "refresh:scholar": "python3 scripts/fetch_scholar.py"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/nunito-sans": "^5.3.1",
     "astro": "^7.5.2",
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.1",
+    "katex": "^0.19.1"
   },
   "allowScripts": {
     "esbuild": true
