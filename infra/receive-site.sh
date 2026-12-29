@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 022
 
-cd "${SITE_ROOT:-/srv/www/rodrigosantos.dev}"
+cd "${SITE_ROOT:-/srv/www/rodrigosantos.tech}"
 exec 9>.lock
 flock -w 60 9
 

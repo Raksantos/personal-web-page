@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_URL: https://rodrigosantos.dev
+      SITE_URL: https://rodrigosantos.tech
       SITE_BASE: /
     steps:
       - uses: actions/checkout@v4

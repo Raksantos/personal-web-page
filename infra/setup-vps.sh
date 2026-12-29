@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 
 id site >/dev/null 2>&1 || adduser --disabled-password --gecos "" site
 install -d -o root -g root -m 755 /srv/sites /srv/www
-install -d -o site -g site -m 755 /srv/www/rodrigosantos.dev /srv/www/rodrigosantos.dev/releases
+install -d -o site -g site -m 755 /srv/www/rodrigosantos.tech /srv/www/rodrigosantos.tech/releases
 install -o root -g root -m 755 receive-site.sh /usr/local/bin/receive-site
 install -d -o root -g site -m 750 /home/site/.ssh
 printf 'restrict,command="/usr/local/bin/receive-site" %s\n' "$key" > /home/site/.ssh/authorized_keys

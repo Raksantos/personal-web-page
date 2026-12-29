@@ -66,7 +66,7 @@ Note one non-obvious fallback: `HomeView` treats `featured` as a filter *only if
 
 Push to `main`; `.github/workflows/deploy.yml` builds, checks and publishes. Every other branch and every PR runs `ci.yml`: same build and check, no publishing.
 
-The repository variable `VPS_DEPLOY` picks the target. Unset, GitHub Pages serves the site from `/personal-web-page`. Set to `true`, the site is built with `SITE_URL=https://rodrigosantos.dev SITE_BASE=/` and sent to the VPS, while Pages only redirects (`scripts/redirect-pages.mjs`). `npm run build` plus `npm run preview` is the closest local equivalent; test both bases when touching links.
+The repository variable `VPS_DEPLOY` picks the target. Unset, GitHub Pages serves the site from `/personal-web-page`. Set to `true`, the site is built with `SITE_URL=https://rodrigosantos.tech SITE_BASE=/` and sent to the VPS, while Pages only redirects (`scripts/redirect-pages.mjs`). `npm run build` plus `npm run preview` is the closest local equivalent; test both bases when touching links.
 
 `infra/` holds the VPS side: `setup-vps.sh` (one-time, as root), `receive-site.sh` (the only command the deploy key can run; publishes a tarball atomically and keeps five releases) and the Caddy site file. The Caddy instance belongs to another app on the same VPS, which imports `/srv/sites/*.caddy`: always `caddy validate` before `caddy reload`, because an invalid file there takes that app down too. Never write the VPS hostname in this repo, it is public.
 

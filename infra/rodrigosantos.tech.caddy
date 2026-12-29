@@ -1,6 +1,6 @@
 # Installed at /srv/sites/ on the VPS and imported by the main Caddyfile.
-rodrigosantos.dev {
-	root * /srv/www/rodrigosantos.dev/current
+rodrigosantos.tech {
+	root * /srv/www/rodrigosantos.tech/current
 	encode zstd gzip
 
 	header {
@@ -24,6 +24,6 @@ rodrigosantos.dev {
 	}
 }
 
-www.rodrigosantos.dev {
-	redir https://rodrigosantos.dev{uri} permanent
+www.rodrigosantos.tech {
+	redir https://rodrigosantos.tech{uri} permanent
 }

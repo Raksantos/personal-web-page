@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import config from '../astro.config.mjs';
 
-const target = 'https://rodrigosantos.dev';
+const target = 'https://rodrigosantos.tech';
 const base = (config.base ?? '').replace(/\/+$/, '');
 
 for (const name of readdirSync('dist', { recursive: true })) {

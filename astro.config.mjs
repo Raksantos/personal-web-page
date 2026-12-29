@@ -5,7 +5,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { mathPlugin } from './src/lib/satteri-math.mjs';
 
 // Defaults target GitHub Pages, which serves this repo from a subpath. The VPS
-// build overrides both: SITE_URL=https://rodrigosantos.dev SITE_BASE=/
+// build overrides both: SITE_URL=https://rodrigosantos.tech SITE_BASE=/
 // Either way, every internal link/asset must go through `base`.
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://raksantos.github.io',
