@@ -1,0 +1,23 @@
+---
+/** Site mark. Same drawing as public/favicon.svg: change both together. */
+---
+
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="7" class="field"></rect>
+  <path d="M10 25V8h7a5 5 0 0 1 0 10h-7M16 18l6 6.5"></path>
+  <circle cx="10" cy="8" r="3.4" class="start"></circle>
+  <circle cx="22" cy="24.5" r="3.4" class="end"></circle>
+</svg>
+
+<style>
+  .field { fill: var(--surface-alt); }
+  path {
+    fill: none;
+    stroke: var(--research);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .start { fill: var(--publications); }
+  .end { fill: var(--teaching); }
+</style>

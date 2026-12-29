@@ -3,6 +3,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import CvTabs from '../CvTabs.astro';
 import ProfileLinks from '../ProfileLinks.astro';
+import Button from '../ui/Button.astro';
+import PageHeader from '../ui/PageHeader.astro';
 import experience from '../../data/experience.json';
 import profile from '../../data/profile.json';
 import type { Experience } from '../../data/types';
@@ -34,73 +36,42 @@ function span(start: number | null, end: number | null): string {
 }
 ---
 
-<section class="section">
-  <CvTabs />
-  <h1>{t('resume.title')}</h1>
+<PageHeader title={t('resume.title')}><CvTabs /></PageHeader>
 
-  {
-    hasCv && (
-      <ul class="link-row actions">
-        <li>
-          <a class="pill" href={withBase(profile.cv)}>{t('cv.download')}</a>
-        </li>
+{hasCv && <Button href={withBase(profile.cv)} variant="secondary" icon="download">{t('cv.download')}</Button>}
+
+{
+  roles.length > 0 && (
+    <section class="block">
+      <h2>{t('section.experience')}</h2>
+      <ul class="timeline">
+        {roles.map((role) => (
+          <li>
+            <span class="when">{span(role.start, role.end)}</span>
+            <div>
+              <h3>{role.role[lang]}</h3>
+              <p>{role.organization}</p>
+              {role.description?.[lang] && <p class="detail">{role.description[lang]}</p>}
+            </div>
+          </li>
+        ))}
       </ul>
-    )
-  }
+    </section>
+  )
+}
 
-  {
-    roles.length > 0 && (
-      <>
-        <h2>{t('section.experience')}</h2>
-        <ul class="timeline">
-          {roles.map((role) => (
-            <li>
-              <p class="role">{role.role[lang]}</p>
-              <p class="muted">
-                {role.organization}
-                {span(role.start, role.end) && <> · {span(role.start, role.end)}</>}
-              </p>
-              {role.description?.[lang] && <p class="muted detail">{role.description[lang]}</p>}
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
-
+<section class="block">
   <h2>{t('section.profiles')}</h2>
   <ProfileLinks />
 </section>
 
 <style>
-  .actions {
-    margin-block: 1.2rem 2rem;
-  }
-
-  .timeline {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    max-width: var(--measure);
-  }
-
-  .timeline li {
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .role {
-    margin: 0;
-    font-weight: 500;
-  }
-
-  .timeline p.muted {
-    margin: 0;
-    font-size: 0.9rem;
+  .block {
+    margin-top: var(--space-7);
   }
 
   .detail {
-    margin-top: 0.3rem;
+    margin-top: var(--space-2);
     max-width: var(--measure);
   }
 </style>

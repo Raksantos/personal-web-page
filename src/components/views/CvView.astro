@@ -1,6 +1,8 @@
 ---
 import CvTabs from '../CvTabs.astro';
 import ProfileLinks from '../ProfileLinks.astro';
+import Button from '../ui/Button.astro';
+import PageHeader from '../ui/PageHeader.astro';
 import advising from '../../data/advising.json';
 import education from '../../data/education.json';
 import patents from '../../data/patents.json';
@@ -25,134 +27,98 @@ const allAdvising = advising as Advising[];
 const supervisions = allAdvising.filter((item) => item.kind === 'supervision');
 const boards = allAdvising.filter((item) => item.kind === 'board');
 
-/** "Student · Institution · 2024 (ongoing)" — every part is optional. */
-function advisingMeta(item: Advising): string {
-  const year = item.year ? String(item.year) : '';
-  const stamp = item.status === 'ongoing' ? [year, t('adv.ongoing')].filter(Boolean).join(' · ') : year;
-  return [item.student, item.institution, stamp].filter(Boolean).join(' · ');
-}
+/** "2024 · ongoing" — both parts are optional. */
+const advisingWhen = (item: Advising): string =>
+  [item.year, item.status === 'ongoing' && t('adv.ongoing')].filter(Boolean).join(' · ');
 ---
 
-<section class="section">
-  <CvTabs />
-  <h1>{t('cv.title')}</h1>
+<PageHeader title={t('cv.title')}><CvTabs /></PageHeader>
 
-  {
-    profile.links.lattes && (
-      <ul class="link-row actions">
-        <li>
-          <a class="pill" href={profile.links.lattes} target="_blank" rel="noopener">
-            {t('cv.lattes')}
-          </a>
-        </li>
-      </ul>
-    )
-  }
+{
+  profile.links.lattes && (
+    <Button href={profile.links.lattes} variant="secondary" icon="external">{t('cv.lattes')}</Button>
+  )
+}
 
-  {
-    entries.length > 0 && (
-      <>
-        <h2>{t('section.education')}</h2>
-        <ul class="timeline">
-          {entries.map((item) => (
-            <li>
-              <p class="degree">{item.degree[lang]}</p>
-              <p class="muted">
-                {item.institution}
-                {period(item) && <> · {period(item)}</>}
-              </p>
-              {item.title && <p class="thesis">{item.title}</p>}
+{
+  entries.length > 0 && (
+    <section class="block">
+      <h2>{t('section.education')}</h2>
+      <ul class="timeline">
+        {entries.map((item) => (
+          <li>
+            <span class="when">{period(item)}</span>
+            <div>
+              <h3>{item.degree[lang]}</h3>
+              <p>{item.institution}</p>
+              {item.title && <p><em>{item.title}</em></p>}
               {item.advisor && (
-                <p class="muted">
+                <p>
                   {t('cv.advisor')}: {item.advisor}
                   {item.coadvisor && <> · {t('cv.coadvisor')}: {item.coadvisor}</>}
                 </p>
               )}
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
-  {
-    registrations.length > 0 && (
-      <>
-        <h2>{t('section.patents')}</h2>
-        <ul class="timeline">
-          {registrations.map((item) => (
-            <li>
-              <p class="degree">{item.title}</p>
-              <p class="muted">{item.authors.join('; ')}</p>
-              <p class="muted">
-                {item.kind[lang]} · {item.registration} · {item.registrar} · {item.year}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+{
+  ([
+    { key: 'section.supervisions', items: supervisions },
+    { key: 'section.boards', items: boards },
+  ] as const).map(
+    ({ key, items }) =>
+      items.length > 0 && (
+        <section class="block">
+          <h2>{t(key)}</h2>
+          <ul class="timeline">
+            {items.map((item) => (
+              <li>
+                <span class="when">{advisingWhen(item)}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{[item.level[lang], item.student].filter(Boolean).join(' · ')}</p>
+                  <p>{item.institution}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ),
+  )
+}
 
-  {
-    [
-      { key: 'section.supervisions', items: supervisions },
-      { key: 'section.boards', items: boards },
-    ].map(
-      ({ key, items }) =>
-        items.length > 0 && (
-          <>
-            <h2>{t(key as 'section.supervisions')}</h2>
-            <ul class="timeline">
-              {items.map((item) => (
-                <li>
-                  <p class="degree">{item.title}</p>
-                  <p class="muted">
-                    {item.level[lang]}
-                    {advisingMeta(item) && <> · {advisingMeta(item)}</>}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </>
-        ),
-    )
-  }
+{
+  registrations.length > 0 && (
+    <section class="block">
+      <h2>{t('section.patents')}</h2>
+      <ul class="timeline">
+        {registrations.map((item) => (
+          <li>
+            <span class="when">{item.year}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.authors.join('; ')}</p>
+              <p>{item.kind[lang]} · {item.registration} · {item.registrar}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
+<section class="block">
   <h2>{t('section.profiles')}</h2>
   <ProfileLinks />
 </section>
 
 <style>
-  .actions {
-    margin-block: 1.2rem 2rem;
-  }
-
-  .timeline {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    max-width: var(--measure);
-  }
-
-  .timeline li {
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .degree {
-    margin: 0;
-    font-weight: 500;
-  }
-
-  .thesis {
-    margin: 0.2rem 0 0;
-    font-size: 0.9rem;
-    font-style: italic;
-  }
-
-  .timeline p.muted {
-    margin: 0;
-    font-size: 0.9rem;
+  .block {
+    margin-top: var(--space-7);
   }
 </style>

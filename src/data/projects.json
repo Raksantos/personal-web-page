@@ -1,0 +1,179 @@
+[
+  {
+    "id": "gamanalytics",
+    "group": "registered",
+    "featured": true,
+    "title": {
+      "en": "GamAnalytics Tool",
+      "pt": "GamAnalytics Tool"
+    },
+    "summary": {
+      "en": "Gamification analytics tool for teachers. The registered version is the front end used for validation with teachers.",
+      "pt": "Ferramenta de analytics de gamificação para professores. A versão registrada é o frontend usado na validação com professores."
+    },
+    "patents": [
+      "br512020000907-7"
+    ],
+    "publications": [
+      "2020-an-evaluation-of-the-gamanalytics-tool"
+    ],
+    "links": []
+  },
+  {
+    "id": "dashboards-gamificacao",
+    "group": "registered",
+    "title": {
+      "en": "Dashboards for teacher decision-making",
+      "pt": "Dashboards para a tomada de decisão de professores"
+    },
+    "summary": {
+      "en": "Dashboards that support teachers in gamified educational environments. Experimental version, with back end and front end registered separately.",
+      "pt": "Dashboards que apoiam professores em ambientes educacionais gamificados. Versão experimental, com backend e frontend registrados separadamente."
+    },
+    "patents": [
+      "br512020001272-8",
+      "br512020001275-2"
+    ],
+    "publications": [],
+    "links": []
+  },
+  {
+    "id": "pnld-demanda",
+    "group": "institutional",
+    "organization": "NEES/UFAL",
+    "featured": true,
+    "title": {
+      "en": "Textbook demand forecasting for PNLD",
+      "pt": "Predição de demanda de livros no PNLD"
+    },
+    "summary": {
+      "en": "Predictive model for Brazil's national textbook program that cut textbook procurement error by 5%.",
+      "pt": "Modelo preditivo para o Programa Nacional do Livro e do Material Didático que reduziu em 5% o erro de aquisição de livros."
+    },
+    "patents": [],
+    "publications": [],
+    "links": [],
+    "technologies": [
+      "Scikit-learn"
+    ]
+  },
+  {
+    "id": "sare",
+    "group": "institutional",
+    "organization": "NEES/UFAL",
+    "title": {
+      "en": "SARE",
+      "pt": "SARE"
+    },
+    "summary": {
+      "en": "Screening system for educational works.",
+      "pt": "Sistema de triagem de obras educacionais."
+    },
+    "patents": [],
+    "publications": [],
+    "links": [],
+    "technologies": [
+      "Django",
+      "Next.js"
+    ]
+  },
+  {
+    "id": "pnld-formacao",
+    "group": "institutional",
+    "organization": "NEES/UFAL",
+    "title": {
+      "en": "PNLD Formação",
+      "pt": "PNLD Formação"
+    },
+    "summary": {
+      "en": "Nationwide training platform for public school teachers.",
+      "pt": "Plataforma nacional de capacitação de professores da rede pública."
+    },
+    "patents": [],
+    "publications": [],
+    "links": [],
+    "technologies": [
+      "Django"
+    ]
+  },
+  {
+    "id": "jfal-calculadora-aposentadoria",
+    "group": "institutional",
+    "organization": "EASY · JFAL",
+    "title": {
+      "en": "Retirement Calculator",
+      "pt": "Calculadora de Aposentadoria"
+    },
+    "summary": {
+      "en": "Web application of the Federal Court of Alagoas that calculates retirement for federal civil servants.",
+      "pt": "Aplicação web da Justiça Federal de Alagoas que calcula a aposentadoria de servidores da rede federal."
+    },
+    "role": {
+      "en": "Full stack development and DevOps",
+      "pt": "Desenvolvimento full stack e DevOps"
+    },
+    "technologies": [
+      "React",
+      "Django"
+    ],
+    "patents": [],
+    "publications": [],
+    "links": [
+      {
+        "label": {
+          "en": "Open the calculator (in Portuguese)",
+          "pt": "Acessar a calculadora"
+        },
+        "url": "https://calculadoradeaposentadoria.jfal.jus.br/"
+      }
+    ]
+  },
+  {
+    "id": "jfal-sei",
+    "group": "institutional",
+    "organization": "EASY · JFAL",
+    "title": {
+      "en": "Dashboards and gamification in SEI",
+      "pt": "Dashboards e gamificação no SEI"
+    },
+    "summary": {
+      "en": "Dashboards and gamification added to the Electronic Information System (SEI) at the Federal Court of Alagoas. Productivity rose 10%, with faster processes and better procedural adherence.",
+      "pt": "Dashboards e gamificação no Sistema Eletrônico de Informações (SEI) da Justiça Federal de Alagoas. A produtividade aumentou 10%, com processos mais rápidos e maior aderência aos procedimentos."
+    },
+    "patents": [],
+    "publications": [],
+    "links": []
+  },
+  {
+    "id": "jfal-ia",
+    "group": "institutional",
+    "organization": "EASY · JFAL",
+    "title": {
+      "en": "AI for judicial documents",
+      "pt": "IA para documentos judiciais"
+    },
+    "summary": {
+      "en": "Machine learning and NLP models that analyse judicial documents and automate processes at the Federal Court of Alagoas.",
+      "pt": "Modelos de machine learning e PLN que analisam documentos judiciais e automatizam processos na Justiça Federal de Alagoas."
+    },
+    "patents": [],
+    "publications": [],
+    "links": []
+  },
+  {
+    "id": "easy-mineracao",
+    "group": "institutional",
+    "organization": "EASY",
+    "title": {
+      "en": "Data mining pipelines",
+      "pt": "Pipelines de mineração de dados"
+    },
+    "summary": {
+      "en": "Pipelines that collect, transform and analyse large data volumes.",
+      "pt": "Pipelines para coleta, transformação e análise de grandes volumes de dados."
+    },
+    "patents": [],
+    "publications": [],
+    "links": []
+  }
+]

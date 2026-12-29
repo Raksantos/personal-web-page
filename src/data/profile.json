@@ -1,43 +1,80 @@
 {
   "name": "Rodrigo Santos da Silva",
+  "authorNames": [
+    "R Silva",
+    "RS da Silva",
+    "R Santos",
+    "SILVA, R. S.",
+    "Rodrigo Santos da Silva"
+  ],
   "headline": {
     "en": "Professor of Informatics",
     "pt": "Professor de Informática"
+  },
+  "eyebrow": {
+    "en": "Professor and researcher",
+    "pt": "Professor e pesquisador"
+  },
+  "tagline": {
+    "en": "Artificial Intelligence, Multi-Agent Systems and Reinforcement Learning",
+    "pt": "Inteligência Artificial, Sistemas Multiagentes e Aprendizado por Reforço"
   },
   "affiliation": {
     "en": "IFAL, Piranhas Campus · PhD student in Computer Science at DCC/UFMG",
     "pt": "IFAL Campus Piranhas · Doutorando em Ciência da Computação no DCC/UFMG"
   },
+  "affiliations": [
+    {
+      "name": "IFAL Campus Piranhas",
+      "role": {
+        "en": "Professor of Informatics",
+        "pt": "Professor de Informática"
+      }
+    },
+    {
+      "name": "DCC/UFMG",
+      "role": {
+        "en": "PhD student in Computer Science",
+        "pt": "Doutorando em Ciência da Computação"
+      }
+    }
+  ],
   "location": {
     "en": "Brazil",
     "pt": "Brasil"
   },
   "email": "rodrigosnt3@gmail.com",
-  "avatar": "profile-photo.png",
+  "avatar": "profile-photo.webp",
   "cv": "RodrigoSantosSilva-CV.pdf",
   "bio": {
     "en": [
-      "Professor of Informatics at the Federal Institute of Alagoas (IFAL), Piranhas Campus, and PhD student in Computer Science at DCC/UFMG, working at the intersection of machine learning and software engineering. My published work spans gamification analytics and intelligent tutoring systems, applied machine learning for health and education data, and reinforcement learning for robot control.",
+      "I am a Professor of Informatics at the Federal Institute of Alagoas and a PhD student in Computer Science at the Federal University of Minas Gerais. My research investigates how intelligent agents can learn, communicate and cooperate in complex environments, with an emphasis on intelligent transportation systems.",
+      "I work at the intersection of machine learning and software engineering. My published work spans gamification analytics and intelligent tutoring systems, applied machine learning for health and education data, and reinforcement learning for robot control.",
       "Earlier publications focus on learning dashboards and open learner models for adaptive educational systems; recent work moves toward deep reinforcement learning for quadruped locomotion, biomedical signal reconstruction, and forecasting models for public education data."
     ],
     "pt": [
-      "Professor de Informática no IFAL Campus Piranhas e doutorando em Ciência da Computação no DCC/UFMG, atuando na interseção entre aprendizado de máquina e engenharia de software. Minhas publicações abrangem analytics de gamificação e sistemas tutores inteligentes, aprendizado de máquina aplicado a dados de saúde e educação, e aprendizado por reforço para controle de robôs.",
+      "Sou professor de Informática no Instituto Federal de Alagoas e doutorando em Ciência da Computação na Universidade Federal de Minas Gerais. Minha pesquisa investiga como agentes inteligentes podem aprender, comunicar-se e cooperar em ambientes complexos, com ênfase em sistemas de transporte inteligentes.",
+      "Atuo na interseção entre aprendizado de máquina e engenharia de software. Minhas publicações abrangem analytics de gamificação e sistemas tutores inteligentes, aprendizado de máquina aplicado a dados de saúde e educação, e aprendizado por reforço para controle de robôs.",
       "As publicações iniciais tratam de dashboards de aprendizagem e open learner models para sistemas educacionais adaptativos; os trabalhos recentes avançam para aprendizado por reforço profundo aplicado à locomoção de quadrúpedes, reconstrução de sinais biomédicos e modelos de previsão para dados da educação pública."
     ]
   },
   "interests": {
     "en": [
       "Artificial Intelligence",
+      "Multi-Agent Systems",
       "Machine Learning",
       "Reinforcement Learning",
+      "Intelligent Transportation Systems",
       "Software Engineering",
       "Software Quality",
       "Intelligent Tutoring Systems"
     ],
     "pt": [
       "Inteligência Artificial",
+      "Sistemas Multiagentes",
       "Aprendizado de Máquina",
       "Aprendizado por Reforço",
+      "Sistemas de Transporte Inteligentes",
       "Engenharia de Software",
       "Qualidade de Software",
       "Sistemas Tutores Inteligentes"

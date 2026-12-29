@@ -1,0 +1,50 @@
+---
+import ResearchDiagram from './ResearchDiagram.astro';
+import Card from './ui/Card.astro';
+import { getLangFromUrl, navLabelKey, pathFor, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const modules = [
+  { key: 'research', tone: 'research', icon: 'research' },
+  { key: 'courses', tone: 'teaching', icon: 'teaching' },
+  { key: 'publications', tone: 'publications', icon: 'publications' },
+  { key: 'projects', tone: 'research', icon: 'projects' },
+] as const;
+---
+
+<section class="wrap" aria-labelledby="explore">
+  <h2 id="explore" class="visually-hidden">{t('bento.title')}</h2>
+  <div class="bento">
+    {
+      modules.map(({ key, tone, icon }) => (
+        <Card level="h3" class={key} title={t(navLabelKey[key])} href={pathFor(key, lang)} tone={tone} icon={icon}>
+          <p>{t(`bento.${key}`)}</p>
+          {key === 'research' && <ResearchDiagram id="network" />}
+        </Card>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .bento :global(.research) { grid-row: span 2; }
+  .bento :global(.courses) { grid-column: span 2; }
+  .bento :global(.diagram) { margin-top: auto; padding-top: var(--space-4); }
+
+  @media (max-width: 860px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento :global(.research) { grid-row: auto; grid-column: span 2; }
+  }
+
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .bento :global(.card) { grid-column: auto; }
+  }
+</style>

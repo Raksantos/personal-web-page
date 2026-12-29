@@ -6,8 +6,13 @@ export type I18nList = Record<Lang, string[]>;
 
 export interface Profile {
   name: string;
+  /** Exact spellings of the owner's name in author lists, used to highlight it. */
+  authorNames: string[];
   headline: I18nText;
+  eyebrow: I18nText;
+  tagline: I18nText;
   affiliation: I18nText;
+  affiliations: { name: string; role: I18nText }[];
   location: I18nText;
   email: string;
   avatar: string;
@@ -19,6 +24,8 @@ export interface Profile {
 
 export type PublicationType = 'journal' | 'conference' | 'preprint' | 'chapter' | 'thesis' | 'other';
 
+export type PublicationTopic = 'reinforcement' | 'multiagent' | 'education' | 'health' | 'systems';
+
 export interface Publication {
   id: string;
   title: string;
@@ -28,7 +35,12 @@ export interface Publication {
   type: PublicationType;
   doi: string;
   url: string;
+  /** Direct links, shown only when filled in. */
+  pdf?: string;
+  code?: string;
+  /** Shown on the home page. */
   featured?: boolean;
+  topics?: PublicationTopic[];
   citations?: number | null;
   abstract?: I18nText;
   /** manual | lattes | scholar — which pipeline last wrote this entry. */
@@ -94,4 +106,41 @@ export interface Education {
   advisor?: string;
   coadvisor?: string;
   source: string;
+}
+
+export interface ResearchLine {
+  id: 'marl' | 'its' | 'irl';
+  /** A side line, as opposed to the core of the current research. */
+  complementary: boolean;
+  title: I18nText;
+  acronym: string;
+  summary: I18nText;
+  topics: I18nList;
+}
+
+export interface Research {
+  question: I18nText;
+  intro: I18nText;
+  lines: ResearchLine[];
+  /** Publications with these topics are listed as related work. */
+  relatedTopics: PublicationTopic[];
+  /** Other areas with publications, kept apart from the current lines. */
+  background: { topic: PublicationTopic; title: I18nText; summary: I18nText }[];
+}
+
+export interface Project {
+  id: string;
+  /** Registered software, or a project built inside an institution. */
+  group: 'registered' | 'institutional';
+  featured?: boolean;
+  title: I18nText;
+  summary: I18nText;
+  organization?: string;
+  /** What the site owner did in it. */
+  role?: I18nText;
+  technologies?: string[];
+  /** Ids in patents.json and publications.json. An unknown id fails the build. */
+  patents: string[];
+  publications: string[];
+  links: { label: I18nText; url: string }[];
 }

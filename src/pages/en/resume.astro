@@ -7,6 +7,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Base title={t('resume.title')}>
+<Base title={t('resume.title')} description={t('resume.description')}>
   <ResumeView />
 </Base>

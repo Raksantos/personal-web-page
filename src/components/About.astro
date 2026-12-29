@@ -2,7 +2,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import profile from '../data/profile.json';
-import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
+import Icon from './ui/Icon.astro';
+import { getLangFromUrl, pathFor, useTranslations, withBase } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -15,66 +16,82 @@ const interests = profile.interests[lang] ?? [];
 const bio = profile.bio[lang] ?? [];
 ---
 
-<section class="about">
-  <div class:list={['wrap', { photo: hasAvatar }]}>
-    {hasAvatar && <img src={withBase(profile.avatar)} alt={profile.name} width="240" height="300" />}
+<section class="section wrap">
+  <div class:list={{ photo: hasAvatar }}>
+    {hasAvatar && <img src={withBase(profile.avatar)} alt={profile.name} width="480" height="600" loading="lazy" decoding="async" />}
     <div>
       <h2>{t('section.about')}</h2>
+      <ul class="affiliations">
+        {profile.affiliations.map((item) => <li><strong>{item.name}</strong><span>{item.role[lang]}</span></li>)}
+      </ul>
       <div class="prose">{bio.map((paragraph) => <p>{paragraph}</p>)}</div>
       {
         interests.length > 0 && (
           <>
-            <h3>{t('hero.interests')}</h3>
+            <h3>{t('about.interests')}</h3>
             <ul class="tag-row">
               {interests.map((item) => <li class="tag">{item}</li>)}
             </ul>
           </>
         )
       }
+      <a class="more" href={pathFor('cv', lang)}>{t('about.cv')}<Icon name="arrow" size={18} /></a>
     </div>
   </div>
 </section>
 
 <style>
-  .about {
-    background: var(--sand);
-    padding-block: clamp(2.5rem, 5vw, 4.25rem);
-  }
-
   .photo {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: var(--space-7);
-    align-items: center;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-6) var(--space-7);
+    align-items: start;
   }
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: top;
     border-radius: var(--radius);
+  }
+
+  .affiliations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    list-style: none;
+    margin: 0 0 var(--space-5);
+    padding: 0;
+  }
+
+  .affiliations li {
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--accent);
+    line-height: 1.4;
+  }
+
+  .affiliations span {
+    display: block;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
   }
 
   h3 {
     margin-top: var(--space-5);
+    font-size: 1rem;
   }
 
-  .tag {
-    background: var(--bg-elev);
-    color: var(--fg);
+  .more {
+    margin-top: var(--space-4);
   }
 
   @media (max-width: 760px) {
     .photo {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-5);
     }
 
     img {
-      max-width: 180px;
+      max-width: 11rem;
     }
   }
 </style>

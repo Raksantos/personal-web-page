@@ -1,6 +1,7 @@
 ---
 interface Props {
-  tone?: 'neutral' | 'accent';
+  /** `tone` takes the colour of the closest `.tone-*` ancestor. */
+  tone?: 'neutral' | 'tone';
 }
 const { tone = 'neutral' } = Astro.props;
 ---
@@ -10,17 +11,17 @@ const { tone = 'neutral' } = Astro.props;
 <style>
   .badge {
     display: inline-block;
-    padding: 0.1rem 0.55rem;
-    border-radius: 4px;
-    background: var(--tag-bg);
-    color: var(--fg-muted);
-    font-size: 0.8rem;
-    font-weight: 550;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--fg);
+    font-size: var(--text-xs);
+    font-weight: 500;
     white-space: nowrap;
   }
 
-  .accent {
-    background: var(--accent-soft);
-    color: var(--accent);
+  .tone {
+    background: color-mix(in srgb, var(--tone) 13%, var(--surface));
+    color: var(--tone);
   }
 </style>

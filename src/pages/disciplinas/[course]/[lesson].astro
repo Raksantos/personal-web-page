@@ -1,8 +1,8 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import LessonView from '../../../../components/views/LessonView.astro';
-import { getCourses, getLessons, lessonSlug } from '../../../../lib/courses';
-import { pathFor } from '../../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import LessonView from '../../../components/views/LessonView.astro';
+import { getCourses, getLessons, lessonSlug } from '../../../lib/courses';
+import { pathFor } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
   const courses = await getCourses();
@@ -25,6 +25,7 @@ const { course, lesson } = Astro.props;
   title={`${lesson.data.title} · ${course.data.title.pt}`}
   description={lesson.data.summary}
   alternate={pathFor('courses', 'en', course.id)}
+  translated={false}
 >
   <LessonView course={course} lesson={lesson} />
 </Base>

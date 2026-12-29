@@ -23,19 +23,19 @@ const next = lessons[index + 1];
 const href = (item: Lesson) => pathFor('courses', 'pt', course.id, lessonSlug(item));
 ---
 
-<div class="with-sidebar">
+<div class="with-sidebar tone-teaching">
 <aside><CourseNav course={course} lessons={lessons} current={lesson.id} /></aside>
 <article class="section">
   <Breadcrumb
     items={[
-      { label: 'Disciplinas', href: pathFor('courses', 'pt') },
+      { label: 'Ensino', href: pathFor('courses', 'pt') },
       { label: course.data.title.pt, href: pathFor('courses', 'pt', course.id) },
       { label: `Aula ${data.order}` },
     ]}
   />
   <header>
     <h1>{data.title}</h1>
-    <p class="lead prose">{data.summary}</p>
+    <p class="lead">{data.summary}</p>
     <p class="meta">
       <span>Aula {data.order}</span>
       {data.date && <time datetime={data.date.toISOString().slice(0, 10)}>· {formatDate(data.date)}</time>}
@@ -76,11 +76,6 @@ const href = (item: Lesson) => pathFor('courses', 'pt', course.id, lessonSlug(it
     max-width: 24ch;
   }
 
-  .lead {
-    font-size: var(--text-lg);
-    color: var(--fg-muted);
-  }
-
   .meta {
     display: flex;
     flex-wrap: wrap;
@@ -106,13 +101,13 @@ const href = (item: Lesson) => pathFor('courses', 'pt', course.id, lessonSlug(it
     padding: var(--space-4);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--bg-elev);
+    background: var(--surface);
     font-weight: 550;
     text-decoration: none;
   }
 
   .pager a:hover {
-    border-color: var(--accent);
+    border-color: var(--tone);
   }
 
   .pager span {

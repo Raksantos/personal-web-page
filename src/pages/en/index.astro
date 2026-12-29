@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeView from '../../components/views/HomeView.astro';
+import profile from '../../data/profile.json';
+import { getLangFromUrl, withBase } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline[lang],
+  description: profile.tagline[lang],
+  image: new URL(withBase(profile.avatar), Astro.site).href,
+  affiliation: profile.affiliations.map(({ name }) => ({ '@type': 'Organization', name })),
+  knowsAbout: profile.interests[lang],
+  sameAs: Object.values(profile.links).filter((link) => link.startsWith('http')),
+};
+---
+
+<Base title="" bleed jsonLd={person}>
+  <HomeView />
+</Base>

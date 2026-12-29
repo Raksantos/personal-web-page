@@ -1,41 +1,128 @@
 ---
 import About from '../About.astro';
-import Doors from '../Doors.astro';
+import BentoGrid from '../BentoGrid.astro';
 import Hero from '../Hero.astro';
-import MetricsBar from '../MetricsBar.astro';
+import ProjectCard from '../ProjectCard.astro';
 import PublicationList from '../PublicationList.astro';
-import publications from '../../data/publications.json';
-import type { Publication } from '../../data/types';
+import ResearchCard from '../ResearchCard.astro';
+import ScholarMetrics from '../ScholarMetrics.astro';
+import CourseCard from '../courses/CourseCard.astro';
+import Icon from '../ui/Icon.astro';
+import projectsData from '../../data/projects.json';
+import researchData from '../../data/research.json';
+import type { Project, Research } from '../../data/types';
 import { getLangFromUrl, pathFor, useTranslations } from '../../i18n/ui';
+import { getCourses } from '../../lib/courses';
+import { featuredPublications } from '../../lib/publications';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const allPublications = publications as Publication[];
-
-// "featured" wins; otherwise fall back to the most recent entries.
-const featuredPublications = (
-  allPublications.some((p) => p.featured)
-    ? allPublications.filter((p) => p.featured)
-    : [...allPublications].sort((a, b) => b.year - a.year)
-).slice(0, 3);
+const { lines } = researchData as Research;
+const courses = (await getCourses()).filter((course) => course.data.status === 'current').slice(0, 3);
+const projects = (projectsData as Project[]).filter((project) => project.featured);
 ---
 
 <Hero />
-<Doors />
+<BentoGrid />
 <About />
 
-<div class="wrap">
-  {
-    featuredPublications.length > 0 && (
-      <section class="section">
-        <div class="section-head">
-          <h2>{t('section.featuredPublications')}</h2>
-          <a href={pathFor('publications', lang)}>{t('action.seeAll')} →</a>
-        </div>
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>{t('research.linesHome')}</h2>
+      <a class="more" href={pathFor('research', lang)}>{t('research.more')}<Icon name="arrow" size={18} /></a>
+    </div>
+    <div class="grid">{lines.map((line) => <ResearchCard line={line} />)}</div>
+  </div>
+</section>
+
+{
+  featuredPublications.length > 0 && (
+    <section class="wrap section tone-publications">
+      <div class="section-head">
+        <h2>{t('section.featuredPublications')}</h2>
+        <a class="more" href={pathFor('publications', lang)}>{t('action.allPublications')}<Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="editorial">
         <PublicationList publications={featuredPublications} />
+        <aside><ScholarMetrics level="h3" /></aside>
+      </div>
+    </section>
+  )
+}
+
+<div class="wrap pair">
+  {
+    courses.length > 0 && (
+      <section class="tone-teaching">
+        <div class="section-head">
+          <h2>{t('nav.courses')}</h2>
+          <a class="more" href={pathFor('courses', lang)}>{t('action.allCourses')}<Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="stack">{courses.map((course) => <CourseCard course={course} level="h3" />)}</div>
       </section>
     )
   }
-  <MetricsBar />
+  {
+    projects.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>{t('section.projects')}</h2>
+          <a class="more" href={pathFor('projects', lang)}>{t('action.allProjects')}<Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="stack">{projects.map((project) => <ProjectCard project={project} compact />)}</div>
+      </section>
+    )
+  }
 </div>
+
+<style>
+  .band {
+    border-block: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface-alt) 45%, var(--bg));
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--space-6) var(--space-7);
+    align-items: start;
+  }
+
+  .editorial :global(.pub:first-child article) {
+    padding-top: 0;
+  }
+
+  aside {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-7) var(--space-6);
+    padding-bottom: var(--section);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 860px) {
+    .editorial {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside {
+      position: static;
+    }
+  }
+</style>

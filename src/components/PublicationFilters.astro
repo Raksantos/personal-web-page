@@ -1,0 +1,228 @@
+---
+import Icon from './ui/Icon.astro';
+import type { Publication, PublicationTopic, PublicationType } from '../data/types';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  publications: Publication[];
+}
+const { publications } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+
+const types: PublicationType[] = ['journal', 'conference', 'preprint', 'chapter', 'thesis', 'other'];
+const topics: PublicationTopic[] = ['multiagent', 'reinforcement', 'education', 'health', 'systems'];
+
+// Only values that exist in the data; a filter with a single choice is left out.
+const selects = [
+  {
+    name: 'topic',
+    label: t('pub.topic'),
+    options: topics
+      .filter((key) => publications.some((p) => p.topics?.includes(key)))
+      .map((key) => ({ value: key, label: t(`topic.${key}`) })),
+  },
+  {
+    name: 'type',
+    label: t('pub.type'),
+    options: types
+      .filter((key) => publications.some((p) => p.type === key))
+      .map((key) => ({ value: key, label: t(`pub.type.${key}`) })),
+  },
+  {
+    name: 'year',
+    label: t('pub.year'),
+    options: [...new Set(publications.map((p) => p.year))].map((year) => ({ value: String(year), label: String(year) })),
+  },
+].filter((select) => select.options.length > 1);
+---
+
+<form class="filters js-only" role="search" data-one={t('pub.count.one')} data-many={t('pub.count.many')}>
+  <label class="search">
+    <span>{t('pub.search')}</span>
+    <span class="field"><Icon name="search" size={18} /><input type="search" name="q" autocomplete="off" /></span>
+  </label>
+  {
+    selects.map((select) => (
+      <label>
+        <span>{select.label}</span>
+        <select name={select.name}>
+          <option value="">{t('pub.any')}</option>
+          {select.options.map((option) => <option value={option.value}>{option.label}</option>)}
+        </select>
+      </label>
+    ))
+  }
+  <p class="status">
+    <span role="status"></span>
+    <button type="reset" hidden>{t('pub.clear')}</button>
+  </p>
+</form>
+<p class="empty" hidden>{t('pub.noMatch')}</p>
+
+<script>
+  // Progressive enhancement: without JS the form is hidden and every entry shows.
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  const empty = document.querySelector<HTMLElement>('.empty');
+  const items = [...document.querySelectorAll<HTMLElement>('.pub')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.group')];
+
+  /** Lower case, no accents: "Tenorio" finds "Tenório". */
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  if (form && empty) {
+    const names = ['q', 'topic', 'type', 'year'];
+    const fields = names
+      .map((name) => form.elements.namedItem(name))
+      .filter((field) => field instanceof HTMLInputElement || field instanceof HTMLSelectElement);
+    const texts = new Map(items.map((item) => [item, fold(item.dataset.text ?? '')]));
+
+    const apply = () => {
+      const value = (name: string) => fields.find((field) => field.name === name)?.value.trim() ?? '';
+      const words = fold(value('q')).split(/\s+/).filter(Boolean);
+      const [topic, type, year] = [value('topic'), value('type'), value('year')];
+
+      items.forEach((item) => {
+        const text = texts.get(item) ?? '';
+        item.hidden = !(
+          words.every((word) => text.includes(word)) &&
+          (!topic || item.dataset.topic?.split(' ').includes(topic)) &&
+          (!type || item.dataset.type === type) &&
+          (!year || item.dataset.year === year)
+        );
+      });
+      groups.forEach((group) => {
+        group.hidden = !group.querySelector('.pub:not([hidden])');
+      });
+
+      const count = items.filter((item) => !item.hidden).length;
+      const status = form.querySelector('[role=status]');
+      if (status) {
+        status.textContent = count === 1 ? form.dataset.one! : form.dataset.many!.replace('{n}', String(count));
+      }
+      empty.hidden = count > 0;
+
+      // The address keeps the filters, so a filtered list can be linked to.
+      const url = new URL(location.href);
+      fields.forEach(({ name }) => (value(name) ? url.searchParams.set(name, value(name)) : url.searchParams.delete(name)));
+      form.querySelector<HTMLButtonElement>('[type=reset]')!.hidden = !fields.some((field) => field.value.trim());
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+    };
+
+    const params = new URLSearchParams(location.search);
+    fields.forEach((field) => {
+      const wanted = params.get(field.name) ?? '';
+      field.value = wanted;
+      // An unknown option in the address leaves a select blank: fall back to "all".
+      if (field instanceof HTMLSelectElement && field.selectedIndex < 0) field.value = '';
+    });
+    apply();
+
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('reset', () => {
+      // The fields are cleared after this event.
+      setTimeout(() => {
+        apply();
+        fields[0]?.focus();
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const panel = button.closest('details');
+      const source = panel?.querySelector('pre');
+      const feedback = panel?.querySelector<HTMLElement>('.feedback');
+      if (!source || !feedback) return;
+      feedback.textContent = '';
+      try {
+        await navigator.clipboard.writeText(source.textContent ?? '');
+        feedback.textContent = feedback.dataset.ok ?? '';
+      } catch {
+        getSelection()?.selectAllChildren(source);
+        feedback.textContent = feedback.dataset.fail ?? '';
+      }
+    });
+  });
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  label > span:first-child {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  .field {
+    position: relative;
+    display: block;
+  }
+
+  .field :global(svg) {
+    position: absolute;
+    top: 50%;
+    left: 0.8rem;
+    translate: 0 -50%;
+    color: var(--fg-muted);
+    pointer-events: none;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  input {
+    padding-left: 2.5rem;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    grid-column: 1 / -1;
+    min-height: 2.75rem;
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--publications);
+    font: inherit;
+    font-weight: 550;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 860px) {
+    .filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import type { ResearchLine } from '../data/types';
+
+/** One small drawing per research line, plus the home card. Decorative: the text beside it says the same. */
+interface Props {
+  id: ResearchLine['id'] | 'network';
+}
+const { id } = Astro.props;
+---
+
+<svg class="diagram" viewBox="0 0 320 130" aria-hidden="true">
+  {
+    id === 'network' && (
+      <>
+        <path class="dashed" d="M44 92 104 34l72 40 60-46 44 60M44 92l132-18 104 14M104 34l132-6M104 112l72-38M44 92l60 20 72-38" />
+        <circle class="a" cx="44" cy="92" r="11" />
+        <circle class="b" cx="104" cy="34" r="9" />
+        <circle class="a" cx="176" cy="74" r="14" />
+        <circle class="c" cx="236" cy="28" r="10" />
+        <circle class="b" cx="280" cy="88" r="11" />
+        <circle class="c" cx="104" cy="112" r="8" />
+      </>
+    )
+  }
+  {
+    id === 'marl' && (
+      <>
+        {/* Central critic during training; each agent acts alone on the environment. */}
+        <path class="dashed" d="M160 32 70 62M160 32v30M160 32l90 30" />
+        <path class="flow" d="M70 86v20M160 86v20M250 86v20" />
+        <rect class="box" x="118" y="8" width="84" height="26" rx="8" />
+        <path class="code" d="M132 21h24M164 21h22" />
+        <circle class="a" cx="70" cy="74" r="12" />
+        <circle class="b" cx="160" cy="74" r="12" />
+        <circle class="c" cx="250" cy="74" r="12" />
+        <rect class="box" x="30" y="108" width="260" height="14" rx="7" />
+      </>
+    )
+  }
+  {
+    id === 'its' && (
+      <>
+        {/* One vehicle asks to merge into the other's lane. */}
+        <rect class="box" x="-10" y="30" width="340" height="76" rx="0" />
+        <path class="mark" d="M0 68h320" />
+        <path class="dashed" d="M88 88c60 0 60-40 118-40" />
+        <path class="flow" d="m198 42 9 6-9 6" />
+        <rect class="a" x="38" y="78" width="42" height="20" rx="6" />
+        <rect class="c" x="236" y="38" width="42" height="20" rx="6" />
+        <path class="wave" d="M66 68a18 18 0 0 0-14 0M72 60a28 28 0 0 0-26 0M264 28a18 18 0 0 0-14 0M270 20a28 28 0 0 0-26 0" />
+      </>
+    )
+  }
+  {
+    id === 'irl' && (
+      <>
+        {/* Demonstrated paths on the left, the inferred reward on the right. */}
+        <rect class="box" x="8" y="14" width="124" height="102" rx="10" />
+        <path class="line-a" d="M22 100c30 0 24-40 52-44s28-22 44-28" />
+        <path class="line-b" d="M22 102c44 0 40-22 62-30s26-30 34-42" />
+        <circle class="c" cx="119" cy="29" r="6" />
+        <path class="flow" d="M144 65h30m-8-7 8 7-8 7" />
+        <rect class="box" x="188" y="14" width="124" height="102" rx="10" />
+        <path class="hill" d="M198 104c34 0 40-10 54-40s20-34 26-34 10 40 24 74z" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--fg-muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .box { fill: var(--surface-alt); }
+  .dashed { stroke: var(--research); stroke-dasharray: 3 6; }
+  .mark { stroke: var(--border-strong); stroke-dasharray: 12 10; }
+  .code { stroke: var(--research); stroke-width: 4; }
+  .wave { stroke: var(--research); }
+  .line-a { stroke: var(--research); }
+  .line-b { stroke: var(--publications); }
+  .hill { stroke: var(--research); fill: color-mix(in srgb, var(--research) 25%, transparent); }
+  .a { fill: var(--research); }
+  .b { fill: var(--publications); }
+  .c { fill: var(--teaching); }
+</style>

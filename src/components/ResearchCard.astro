@@ -1,0 +1,45 @@
+---
+import ResearchDiagram from './ResearchDiagram.astro';
+import Badge from './ui/Badge.astro';
+import Card from './ui/Card.astro';
+import type { ResearchLine } from '../data/types';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  line: ResearchLine;
+}
+const { line } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Card level="h3" title={line.title[lang]}>
+  <div slot="top" class="top">
+    <ResearchDiagram id={line.id} />
+    <p class="badges">
+      <Badge tone="tone">{line.acronym}</Badge>
+      {line.complementary && <Badge>{t('research.complementary')}</Badge>}
+    </p>
+  </div>
+  <p>{line.summary[lang]}</p>
+  <ul>{line.topics[lang].map((topic) => <li>{topic}</li>)}</ul>
+</Card>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-4) var(--space-3) !important;
+  }
+
+  ul {
+    margin: var(--space-4) 0 0;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  li::marker {
+    color: var(--tone);
+  }
+</style>

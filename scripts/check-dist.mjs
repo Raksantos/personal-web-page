@@ -31,7 +31,7 @@ for (const file of walk(content).filter((path) => path.endsWith('.md'))) {
   const frontmatter = readFileSync(file, 'utf8').split(/^---\s*$/m)[1] ?? '';
   if (!/^draft:\s*true\b/m.test(frontmatter)) continue;
   const route = relative(content, file).replace('/lessons/', '/').replace(/(\/index)?\.md$/, '');
-  for (const root of ['courses', 'pt/disciplinas']) {
+  for (const root of ['disciplinas', 'en/courses', 'courses', 'pt/disciplinas']) {
     if (existsSync(join(dist, root, route, 'index.html'))) errors.push(`draft published: ${root}/${route}`);
   }
 }

@@ -2,11 +2,16 @@
 import Base from '../layouts/Base.astro';
 import PublicationsView from '../components/views/PublicationsView.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { publicationJsonLd, publications } from '../lib/publications';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Base title={t('pub.title')}>
+<Base
+  title={t('pub.title')}
+  description={t('pub.intro')}
+  jsonLd={{ '@context': 'https://schema.org', '@graph': publications.map(publicationJsonLd) }}
+>
   <PublicationsView />
 </Base>

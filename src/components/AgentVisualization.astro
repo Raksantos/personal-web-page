@@ -1,0 +1,239 @@
+---
+import Icon from './ui/Icon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+// Conceptual drawing, not a simulation. The still frame (no JS, reduced motion)
+// is the moment the four vehicles negotiate at the stop lines.
+const t = useTranslations(getLangFromUrl(Astro.url));
+
+// Stop-line centre of each vehicle and the way it faces.
+const cars = [
+  { id: 'west', x: 146, y: 202, turn: 0 },
+  { id: 'south', x: 262, y: 274, turn: -90 },
+  { id: 'east', x: 334, y: 158, turn: 180 },
+  { id: 'north', x: 218, y: 86, turn: 90 },
+];
+const links = cars.map((from, i) => ({ from, to: cars[(i + 1) % cars.length] }));
+---
+
+<figure class="viz">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 480 340" aria-hidden="true">
+    <g class="blocks">
+      <rect x="-14" y="-14" width="196" height="136" rx="14"></rect>
+      <rect x="298" y="-14" width="196" height="136" rx="14"></rect>
+      <rect x="-14" y="238" width="196" height="136" rx="14"></rect>
+      <rect x="298" y="238" width="196" height="136" rx="14"></rect>
+    </g>
+    <g class="lanes">
+      <path d="M0 180H182M298 180H480M240 0V122M240 238V340"></path>
+    </g>
+    <path class="stops" d="M184 184V236M296 124V176M184 120H236M244 240H296"></path>
+    <path class="routes" d="M0 202H480M480 158H0M262 340V0M218 0V340"></path>
+
+    {/* Roadside unit: the old workbench computer, now with an antenna. */}
+    <g class="unit">
+      <path class="stand" d="M390 312h28l5 12h-38z"></path>
+      <rect class="shell" x="366" y="262" width="76" height="52" rx="8"></rect>
+      <rect class="screen" x="374" y="270" width="60" height="34" rx="3"></rect>
+      <path class="code" d="M380 279h16M380 287h26M380 295h10"></path>
+      <path class="antenna" d="M404 262v-10"></path>
+      <circle class="wave" cx="404" cy="250" r="3"></circle>
+    </g>
+
+    <g class="links">
+      {
+        links.map(({ from, to }, i) => (
+          <>
+            <path d={`M${from.x} ${from.y}L${to.x} ${to.y}`} />
+            <circle
+              cx={from.x}
+              cy={from.y}
+              r="4"
+              style={`--dx: ${to.x - from.x}px; --dy: ${to.y - from.y}px; animation-delay: ${i * 0.12}s`}
+            />
+          </>
+        ))
+      }
+    </g>
+    {
+      cars.map((car) => (
+        <g class={`car ${car.id}`}>
+          <g transform={`translate(${car.x} ${car.y}) rotate(${car.turn})`}>
+            <rect class="body" x="-23" y="-12" width="46" height="24" rx="7" />
+            <rect class="glass" x="3" y="-8.5" width="9" height="17" rx="2.5" />
+            <rect class="glass" x="-17" y="-7.5" width="6" height="15" rx="2" />
+          </g>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>
+    <span>{t('viz.caption')}</span>
+    <button
+      class="js-only"
+      type="button"
+      aria-label={t('viz.pause')}
+      data-pause={t('viz.pause')}
+      data-play={t('viz.play')}
+    >
+      <Icon name="pause" size={16} class="pause" /><Icon name="play" size={16} class="play" />
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.viz').forEach((viz) => {
+    const button = viz.querySelector('button');
+    button?.addEventListener('click', () => {
+      const paused = viz.toggleAttribute('data-paused');
+      button.setAttribute('aria-label', (paused ? button.dataset.play : button.dataset.pause) ?? '');
+    });
+    // Off screen, the animation costs nothing.
+    new IntersectionObserver(([entry]) => {
+      viz.toggleAttribute('data-offscreen', !entry.isIntersecting);
+    }).observe(viz);
+  });
+</script>
+
+<style>
+  .viz {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .bar {
+    display: flex;
+    gap: 7px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--research);
+  }
+
+  .bar i:nth-child(2) { background: var(--publications); }
+  .bar i:nth-child(3) { background: var(--teaching); }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 3.25rem;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--surface-alt); }
+  .viz:not([data-paused]) :global(.play),
+  .viz[data-paused] :global(.pause) { display: none; }
+
+  .blocks rect { fill: var(--surface-alt); }
+
+  .lanes path,
+  .stops,
+  .routes,
+  .links path,
+  .code,
+  .antenna { fill: none; }
+
+  .lanes path {
+    stroke: var(--border-strong);
+    stroke-width: 2;
+    stroke-dasharray: 12 10;
+  }
+
+  .stops { stroke: var(--border-strong); stroke-width: 3; }
+  .routes { stroke: var(--research); stroke-width: 1; opacity: 0.25; }
+
+  .links path {
+    stroke: var(--research);
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+  }
+
+  .links circle { fill: var(--research); opacity: 0; }
+
+  .body { fill: var(--research); }
+  .south .body { fill: var(--publications); }
+  .east .body { fill: var(--teaching); }
+  .north .body { fill: var(--fg); }
+  .glass { fill: var(--surface); opacity: 0.75; }
+
+  .shell,
+  .stand { fill: var(--publications); }
+  .stand { opacity: 0.7; }
+  .screen { fill: var(--bg); }
+  .code { stroke: var(--research); stroke-width: 3; stroke-linecap: round; }
+  .antenna { stroke: var(--fg-muted); stroke-width: 3; }
+  .wave { fill: var(--teaching); }
+
+  /* CSS only, so `prefers-reduced-motion` in global.css stops all of it. */
+  :global(html.js) .west { --from: translateX(-190px); --to: translateX(380px); animation: first 12s ease-in-out infinite; }
+  :global(html.js) .east { --from: translateX(190px); --to: translateX(-380px); animation: first 12s ease-in-out infinite; }
+  :global(html.js) .south { --from: translateY(110px); --to: translateY(-320px); animation: second 12s ease-in-out infinite; }
+  :global(html.js) .north { --from: translateY(-130px); --to: translateY(300px); animation: second 12s ease-in-out infinite; }
+  :global(html.js) .links { animation: talk 12s linear infinite; }
+  :global(html.js) .links circle { animation: message 1.5s ease-in-out infinite; }
+
+  .viz[data-paused] *,
+  .viz[data-offscreen] * { animation-play-state: paused !important; }
+
+  @keyframes first {
+    0% { transform: var(--from); }
+    18%, 42% { transform: none; }
+    62%, 100% { transform: var(--to); }
+  }
+
+  @keyframes second {
+    0% { transform: var(--from); }
+    18%, 60% { transform: none; }
+    82%, 100% { transform: var(--to); }
+  }
+
+  @keyframes talk {
+    0%, 17% { opacity: 0; }
+    21%, 39% { opacity: 1; }
+    43%, 100% { opacity: 0; }
+  }
+
+  @keyframes message {
+    0% { transform: none; opacity: 0; }
+    20%, 80% { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import Badge from './ui/Badge.astro';
+import Card from './ui/Card.astro';
+import Icon from './ui/Icon.astro';
+import patents from '../data/patents.json';
+import type { Patent, Project } from '../data/types';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { primaryLink, publications } from '../lib/publications';
+
+interface Props {
+  project: Project;
+  /** Title and summary only (home page). */
+  compact?: boolean;
+}
+const { project, compact = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+function find<T extends { id: string }>(list: T[], id: string): T {
+  const item = list.find((entry) => entry.id === id);
+  if (!item) throw new Error(`projects.json: "${project.id}" points to unknown id "${id}"`);
+  return item;
+}
+const registrations = project.patents.map((id) => find(patents as Patent[], id));
+const related = project.publications.map((id) => find(publications, id));
+---
+
+<Card level="h3" title={project.title[lang]}>
+  <p slot="top" class="badges">
+    {project.organization && <Badge tone="tone">{project.organization}</Badge>}
+    {registrations.length > 0 && <Badge tone="tone">INPI {registrations[0].year}</Badge>}
+    {project.technologies?.map((item) => <Badge>{item}</Badge>)}
+  </p>
+  <p>{project.summary[lang]}</p>
+  {
+    !compact && (project.role || registrations.length > 0 || related.length > 0 || project.links.length > 0) && (
+      <ul>
+        {project.role && <li>{t('proj.role')}: {project.role[lang]}</li>}
+        {registrations.map((item) => (
+          <li>{t('proj.registration')} <span class="mono">{item.registration}</span></li>
+        ))}
+        {related.map((pub) => (
+          <li>{t('proj.publication')}: <a href={primaryLink(pub)} target="_blank" rel="noopener" lang="en">{pub.title}</a></li>
+        ))}
+        {project.links.map((link) => (
+          <li><a href={link.url} target="_blank" rel="noopener">{link.label[lang]}<Icon name="external" size={14} /></a></li>
+        ))}
+      </ul>
+    )
+  }
+</Card>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3) !important;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+</style>

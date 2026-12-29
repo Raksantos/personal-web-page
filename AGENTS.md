@@ -26,17 +26,23 @@ There is no test suite and no linter — `npm run build && npm run check` is the
 
 **Prose is bilingual, structure is not.** Prose fields are `{ en, pt }` objects (`I18nText`/`I18nList`); years, DOIs, venues and authors are single-valued. A component picks `field[lang]`.
 
-**One view, two routes.** `src/pages/*.astro` and `src/pages/pt/*.astro` are thin wrappers around a shared component in `src/components/views/`. Locale comes from the URL via `getLangFromUrl()`, not from separate content trees.
+**One view, two routes.** `src/pages/*.astro` (Portuguese, the default, at the root) and `src/pages/en/*.astro` are thin wrappers around a shared component in `src/components/views/`. Locale comes from the URL via `getLangFromUrl()`, not from separate content trees. `src/pages/[...moved].astro` forwards the addresses from when English was at the root and Portuguese under `/pt`; a page added since then needs no entry there, but its English segment must not reuse the root address of another page.
 
 **Courses and lessons are Markdown collections.** `src/content/courses/<course>/index.md` is a course (its body is the syllabus) and `<course>/lessons/<lesson>.md` a lesson; schemas live in `src/content.config.ts` and are strict, so a misspelled field fails the build. Lessons exist in Portuguese only: the English course page shows just the summary, and lesson pages pass `alternate` to `Base` so the language switch lands there. Always read them through `src/lib/courses.ts`, which hides `draft: true` outside `astro dev`. The `exemplo` course is a permanent draft that doubles as the template.
 
-**Theme.** An inline script in `Base.astro` sets `html[data-theme]` before paint; `global.css` defines the tokens once per theme. Do not add `prefers-color-scheme` queries in components. `--*-solid` colours are the same in both themes and take `--ink` text. The home page passes `bleed` to `Base` and is about the person; lessons appear only under a course.
+**Theme.** An inline script in `Base.astro` sets `html[data-theme]` before paint; `global.css` defines the tokens once per theme. Do not add `prefers-color-scheme` queries in components. Hex values live only in `global.css`. Each area has one accent (`--research`, `--publications`, `--teaching`); a `.tone-*` class on an ancestor sets `--tone`, which badges, links and cards pick up. The home page passes `bleed` to `Base` and is about the person; lessons appear only under a course.
+
+**Publications go through `src/lib/publications.ts`.** Sorting, `featured`, BibTeX, DOI links, JSON-LD and the highlight of the owner's name live there. The highlight matches the exact spellings in `authorNames` (`profile.json`), never a substring, because several co-authors are also "Silva". A list cut by Scholar ends in "…": it becomes `and others` in BibTeX and is dropped from JSON-LD.
+
+**JavaScript only enhances.** Filters, the menu, the theme button and the hero animation work from `html.js`; mark controls that need script with `js-only`. Motion is CSS only, so the `prefers-reduced-motion` block in `global.css` can stop all of it.
+
+**SEO lives in `Base.astro`.** Canonical, hreflang and Open Graph come from there. Pass `translated={false}` when `alternate` is only the nearest page (lessons), `noindex` for pages outside the index, and `jsonLd` for schema.org data.
 
 **`src/i18n/ui.ts` is the routing and translation hub.** It owns the `routes` map (logical page key → URL segment per language), every UI string, `navOrder`, and the base-path helpers. Adding a page means: a segment pair in `routes`, an entry in `navOrder`, labels in both `ui.en` and `ui.pt`, one view in `src/components/views/`, and two thin page files.
 
 **The deploy base is load-bearing.** The site lives at `/personal-web-page`, not at a domain root. Every internal href and asset must go through `withBase()` or `pathFor()` from `src/i18n/ui.ts`. A hand-written `/foo` works in dev and 404s in production — this is the single most common way to break the site.
 
-**The CV is two pages.** `/cv` (`CvView`) is the academic record — education, patents, supervisions, boards; `/resume` (`ResumeView`) is the professional one — positions and the PDF download. Both mount `ProfileLinks` and `CvTabs`; the nav shows a single CV item, so `resume` is not in `navOrder`.
+**The CV is two pages.** `/cv` (`CvView`) is the academic record — education, patents, supervisions, boards; `/curriculo-profissional` (`ResumeView`, `/en/resume`) is the professional one — positions and the PDF download. Both mount `ProfileLinks` and `CvTabs`; the nav shows a single CV item, so `resume` is not in `navOrder`.
 
 **`experience.json` has no importer.** No source exports it — LinkedIn blocks automated access (HTTP 999) and scraping it breaks their ToS. It is hand-maintained, which also means `refresh:lattes` cannot clobber it.
 
@@ -46,9 +52,13 @@ There is no test suite and no linter — `npm run build && npm run check` is the
 
 **Empty data is a supported state.** Views hide their section or render a `*.empty` string when a list is empty — `HomeView` skips the whole "Selected …" block, `ProfileLinks` renders only the links with a non-empty URL. Fixtures are not needed to see a page.
 
-Note one non-obvious fallback: `HomeView` treats `featured` as a filter *only if something is featured*, otherwise it shows everything. Un-setting the last `featured: true` in a list therefore changes nothing on the home page — to drop an item from "Selected …", remove the entry.
+Every publication with `featured: true` shows on the home page. If none has it, the three most recent show instead.
 
 ## Traps
+
+**`animation` needs its name in the same declaration.** The CSS minifier rewrites `animation: 12s linear infinite` to `none`, so a separate `animation-name` runs in dev and stands still in production.
+
+**The site mark exists twice.** `public/favicon.svg` and `src/components/ui/Mark.astro` hold the same drawing; `favicon.ico`, `apple-touch-icon.png` and `og.png` are exports of it.
 
 **Editing `src/data/*.json` does not hot-reload.** Astro caches the JSON import; the running dev server keeps serving the old values. Restart it before concluding an edit didn't work.
 

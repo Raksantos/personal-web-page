@@ -1,26 +1,43 @@
 ---
 import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import profile from '../data/profile.json';
-import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
+import { getLangFromUrl, pathFor, routeKeyFromUrl, useTranslations, withBase } from '../i18n/ui';
 
 interface Props {
   title: string;
   description?: string;
   /** This page in the other language, when it is not simply the same route key. */
   alternate?: string;
+  /** False when `alternate` is only the closest page, not a translation (lessons). */
+  translated?: boolean;
+  /** Keep the page out of search engines (404). */
+  noindex?: boolean;
   /** Full-width page: the view brings its own `.wrap` containers. */
   bleed?: boolean;
+  /** schema.org data. */
+  jsonLd?: object;
 }
 
-const { title, description, alternate, bleed = false } = Astro.props;
+const { title, description, translated = true, noindex = false, bleed = false, jsonLd } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const otherLang = lang === 'en' ? 'pt' : 'en';
 const t = useTranslations(lang);
+const alternate = Astro.props.alternate ?? pathFor(routeKeyFromUrl(Astro.url), otherLang);
 const pageTitle = title ? `${title} — ${profile.name}` : profile.name;
-const metaDescription = description ?? profile.headline[lang];
+const metaDescription = description ?? `${profile.headline[lang]}. ${profile.tagline[lang]}.`;
+
+// Absolute, with the trailing slash the host and the sitemap use.
+const absolute = (path: string) => new URL(`${path.replace(/\/+$/, '')}/`, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const versions = { [lang]: canonical, [otherLang]: absolute(alternate) };
+const image = new URL(withBase('og.png'), Astro.site).href;
 ---
 
+<!doctype html>
 <html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
   <head>
     <meta charset="utf-8" />
@@ -41,11 +58,34 @@ const metaDescription = description ?? profile.headline[lang];
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex && translated && (
+        <>
+          <link rel="alternate" hreflang="en" href={versions.en} />
+          <link rel="alternate" hreflang="pt-BR" href={versions.pt} />
+          <link rel="alternate" hreflang="x-default" href={versions.pt} />
+        </>
+      )
+    }
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={withBase('favicon.ico')} sizes="32x32" />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={groteskLatin} as="font" type="font/woff2" crossorigin />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{t('a11y.skip')}</a>

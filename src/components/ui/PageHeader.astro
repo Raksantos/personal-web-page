@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+}
+const { title, intro } = Astro.props;
+---
+
+<header>
+  <slot />
+  <h1>{title}</h1>
+  {intro && <p class="lead">{intro}</p>}
+</header>
+
+<style>
+  header {
+    padding-block: clamp(2rem, 5vw, 3.5rem) var(--space-6);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .lead {
+    margin: var(--space-3) 0 0;
+  }
+</style>

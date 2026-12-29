@@ -1,30 +1,28 @@
 ---
-import {
-  getLangFromUrl,
-  navLabelKey,
-  navOrder,
-  pathFor,
-  routeKeyFromUrl,
-  useTranslations,
-} from '../i18n/ui';
+import Icon from './ui/Icon.astro';
+import Mark from './ui/Mark.astro';
+import { getLangFromUrl, navLabelKey, navOrder, pathFor, routeKeyFromUrl, useTranslations } from '../i18n/ui';
 import profile from '../data/profile.json';
 
 interface Props {
-  alternate?: string;
+  /** The page the language switch leads to. */
+  alternate: string;
 }
 
+const { alternate } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const current = routeKeyFromUrl(Astro.url);
 const section = current === 'resume' ? 'cv' : current;
 const otherLang = lang === 'en' ? 'pt' : 'en';
-const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href={pathFor('home', lang)}>{profile.name}</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">{t('nav.menu')}</button>
+    <a class="brand" href={pathFor('home', lang)}><Mark />{profile.name}</a>
+    <button class="menu tool js-only" type="button" aria-expanded="false" aria-controls="site-menu">
+      <Icon name="menu" class="open" /><Icon name="close" class="close" /><span>{t('nav.menu')}</span>
+    </button>
     <nav id="site-menu" aria-label={t('nav.menu')}>
       <ul>
         {
@@ -38,12 +36,11 @@ const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
         }
       </ul>
       <div class="tools">
-        <a class="tool" href={alternate} lang={otherLang === 'pt' ? 'pt-BR' : 'en'}>{t('lang.switch')}</a>
-        <button class="tool theme" type="button" aria-label={t('nav.theme')} title={t('nav.theme')}>
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-            <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-            <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
-          </svg>
+        <a class="tool" href={alternate} lang={otherLang === 'pt' ? 'pt-BR' : 'en'} hreflang={otherLang === 'pt' ? 'pt-BR' : 'en'}>
+          {t('lang.switch')}
+        </a>
+        <button class="tool theme js-only" type="button" aria-label={t('nav.theme')} title={t('nav.theme')} aria-pressed="false">
+          <Icon name="moon" class="moon" /><Icon name="sun" class="sun" />
         </button>
       </div>
     </nav>
@@ -51,19 +48,31 @@ const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
 </header>
 
 <script>
+  const root = document.documentElement;
   const header = document.querySelector('.site-header');
-  const menu = header?.querySelector('.menu');
+  const menu = header?.querySelector<HTMLButtonElement>('.menu');
+  const theme = header?.querySelector<HTMLButtonElement>('.theme');
 
-  menu?.addEventListener('click', () => {
-    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  const isOpen = () => menu?.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => menu?.setAttribute('aria-expanded', String(open));
+
+  menu?.addEventListener('click', () => setOpen(!isOpen()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    menu?.focus();
   });
 
-  header?.querySelector('.theme')?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = theme;
+  // Follows the attribute, so a system theme change also updates the button.
+  const syncTheme = () => theme?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  syncTheme();
+  new MutationObserver(syncTheme).observe(root, { attributeFilter: ['data-theme'] });
+
+  theme?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
     try {
-      localStorage.setItem('theme', theme);
+      localStorage.setItem('theme', next);
     } catch {
       // Storage blocked: the choice lasts for this page only.
     }
@@ -72,10 +81,11 @@ const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
 
 <style>
   .site-header {
-    background: var(--sky);
     position: sticky;
     top: 0;
     z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
 
   .bar,
@@ -84,12 +94,16 @@ const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
   .tools {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
   }
 
   .bar {
     justify-content: space-between;
-    padding-block: var(--space-3);
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+
+  nav {
+    gap: var(--space-4);
   }
 
   .tools {
@@ -97,95 +111,139 @@ const alternate = Astro.props.alternate ?? pathFor(current, otherLang);
   }
 
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 600;
     color: var(--fg);
     text-decoration: none;
   }
 
   ul {
+    gap: var(--space-1);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  nav a {
-    color: var(--fg);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  nav a:hover {
-    text-decoration: underline;
-  }
-
   ul a {
-    display: block;
-    padding-block: var(--space-1);
-    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition), background-color var(--transition);
+  }
+
+  ul a:hover {
+    color: var(--fg);
+    background: var(--surface-alt);
   }
 
   ul a[aria-current] {
     color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.5em;
+  }
+
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color var(--transition);
+  }
+
+  .tool:hover {
     border-color: var(--accent);
   }
 
-  .tool,
-  .menu {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding-inline: var(--space-3);
-    border: 0;
-    border-radius: 9px;
-    background: var(--sky-shade);
-    color: var(--fg);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .tool:hover,
-  .menu:hover {
-    text-decoration: underline;
-  }
-
   .menu,
-  :global(html:not(.js)) .theme {
+  .menu[aria-expanded='true'] :global(.open),
+  .menu[aria-expanded='false'] :global(.close),
+  .theme[aria-pressed='true'] :global(.moon),
+  .theme[aria-pressed='false'] :global(.sun) {
     display: none;
   }
 
-  @media (max-width: 860px) {
-    .bar {
-      flex-wrap: wrap;
-      gap: var(--space-3);
+  @media (max-width: 960px) {
+    /* An open menu can be taller than the screen: let it scroll. */
+    .site-header {
+      max-height: 100dvh;
+      overflow-y: auto;
     }
 
-    :global(html.js) .menu {
+    :global(html:not(.js)) .site-header {
+      position: static;
+      max-height: none;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+      gap: 0 var(--space-3);
+      padding-block: var(--space-2);
+    }
+
+    .menu {
       display: inline-flex;
     }
 
     nav {
       flex-basis: 100%;
       flex-wrap: wrap;
-      justify-content: space-between;
+      gap: var(--space-3);
+      padding-block: var(--space-3);
     }
 
     ul {
       flex-basis: 100%;
       flex-direction: column;
       align-items: stretch;
-      gap: 0;
     }
 
     ul a {
-      padding-block: var(--space-3);
-      border-bottom: 2px solid var(--sky-shade);
+      font-size: var(--text-md);
     }
 
     :global(html.js) .menu[aria-expanded='false'] + nav {
       display: none;
+    }
+  }
+
+  /* The name and the button share one line down to 320px. */
+  @media (max-width: 380px) {
+    .brand {
+      gap: var(--space-2);
+      font-size: 1rem;
+    }
+
+    .menu span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 </style>

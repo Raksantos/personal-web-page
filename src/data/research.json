@@ -1,0 +1,124 @@
+{
+  "question": {
+    "en": "How can intelligent agents learn, communicate and cooperate in complex environments?",
+    "pt": "Como agentes inteligentes podem aprender, comunicar-se e cooperar em ambientes complexos?"
+  },
+  "intro": {
+    "en": "My doctoral research studies cooperation between learning agents, with an emphasis on intelligent transportation systems.",
+    "pt": "Minha pesquisa de doutorado estuda a cooperação entre agentes que aprendem, com ênfase em sistemas de transporte inteligentes."
+  },
+  "lines": [
+    {
+      "id": "marl",
+      "complementary": false,
+      "title": {
+        "en": "Multi-Agent Reinforcement Learning",
+        "pt": "Aprendizado por Reforço Multiagente"
+      },
+      "acronym": "MARL",
+      "summary": {
+        "en": "Agents that share an environment and must learn policies that work together, even when each one sees only part of the scene.",
+        "pt": "Agentes que compartilham um ambiente e precisam aprender políticas que funcionem em conjunto, mesmo quando cada um observa só parte da cena."
+      },
+      "topics": {
+        "en": [
+          "Cooperative policies",
+          "Centralized training, decentralized execution (CTDE)"
+        ],
+        "pt": [
+          "Políticas cooperativas",
+          "Treinamento centralizado, execução descentralizada (CTDE)"
+        ]
+      }
+    },
+    {
+      "id": "its",
+      "complementary": false,
+      "title": {
+        "en": "Intelligent Transportation Systems",
+        "pt": "Sistemas de Transporte Inteligentes"
+      },
+      "acronym": "ITS",
+      "summary": {
+        "en": "Connected and autonomous vehicles that exchange messages to negotiate maneuvers safely.",
+        "pt": "Veículos conectados e autônomos que trocam mensagens para negociar manobras com segurança."
+      },
+      "topics": {
+        "en": [
+          "Connected and autonomous vehicles",
+          "Maneuver negotiation",
+          "Safety",
+          "V2X communication"
+        ],
+        "pt": [
+          "Veículos conectados e autônomos",
+          "Negociação de manobras",
+          "Segurança",
+          "Comunicação V2X"
+        ]
+      }
+    },
+    {
+      "id": "irl",
+      "complementary": true,
+      "title": {
+        "en": "Inverse Reinforcement Learning",
+        "pt": "Aprendizado por Reforço Inverso"
+      },
+      "acronym": "IRL",
+      "summary": {
+        "en": "Inferring the reward behind a behavior from demonstrations, instead of writing it by hand.",
+        "pt": "Inferir, a partir de demonstrações, a recompensa por trás de um comportamento, em vez de escrevê-la à mão."
+      },
+      "topics": {
+        "en": [
+          "Learning from demonstrations",
+          "Reward inference"
+        ],
+        "pt": [
+          "Aprendizado por demonstração",
+          "Inferência de recompensas"
+        ]
+      }
+    }
+  ],
+  "relatedTopics": [
+    "reinforcement",
+    "multiagent"
+  ],
+  "background": [
+    {
+      "topic": "education",
+      "title": {
+        "en": "AI in education",
+        "pt": "IA na educação"
+      },
+      "summary": {
+        "en": "Gamification analytics, dashboards for teachers, open learner models and forecasting for public education data.",
+        "pt": "Analytics de gamificação, dashboards para professores, open learner models e previsão com dados da educação pública."
+      }
+    },
+    {
+      "topic": "health",
+      "title": {
+        "en": "Health and biomedical signals",
+        "pt": "Saúde e sinais biomédicos"
+      },
+      "summary": {
+        "en": "Actigraphy reconstruction, gesture recognition from electromyography, cardiovascular models and mental health content.",
+        "pt": "Reconstrução de actigrafia, reconhecimento de gestos por eletromiografia, modelos cardiovasculares e conteúdo sobre saúde mental."
+      }
+    },
+    {
+      "topic": "systems",
+      "title": {
+        "en": "Dynamic systems",
+        "pt": "Sistemas dinâmicos"
+      },
+      "summary": {
+        "en": "Identification of dynamic systems with subspace methods.",
+        "pt": "Identificação de sistemas dinâmicos com métodos de subespaço."
+      }
+    }
+  ]
+}

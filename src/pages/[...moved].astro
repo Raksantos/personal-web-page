@@ -1,0 +1,48 @@
+---
+import profile from '../data/profile.json';
+import { pathFor, routes, type RouteKey } from '../i18n/ui';
+import { getCourses, getLessons, lessonSlug } from '../lib/courses';
+
+// Until December 2026 English was at the root and Portuguese under /pt. Those
+// addresses keep a page that forwards the visitor, since a static host has no
+// redirect rules. `/` and `/cv` are missing: both now hold the Portuguese page.
+// astro.config.mjs keeps these pages out of the sitemap. Newer pages never had
+// an old address, so this list does not grow.
+export async function getStaticPaths() {
+  const movedKeys: RouteKey[] = ['home', 'publications', 'courses', 'cv', 'resume'];
+  const moved: { from: string; to: string }[] = [];
+  for (const key of movedKeys) {
+    moved.push({ from: ['pt', routes[key].pt].filter(Boolean).join('/'), to: pathFor(key, 'pt') });
+    if (routes[key].en !== routes[key].pt) moved.push({ from: routes[key].en, to: pathFor(key, 'en') });
+  }
+  for (const course of await getCourses()) {
+    moved.push({ from: `${routes.courses.en}/${course.id}`, to: pathFor('courses', 'en', course.id) });
+    moved.push({ from: `pt/${routes.courses.pt}/${course.id}`, to: pathFor('courses', 'pt', course.id) });
+    for (const lesson of await getLessons(course)) {
+      const slug = lessonSlug(lesson);
+      moved.push({ from: `pt/${routes.courses.pt}/${course.id}/${slug}`, to: pathFor('courses', 'pt', course.id, slug) });
+    }
+  }
+  return moved.map(({ from, to }) => ({ params: { moved: from }, props: { to } }));
+}
+
+const { to } = Astro.props;
+const lang = Astro.params.moved?.startsWith('pt') ? 'pt-BR' : 'en';
+const target = `${to.replace(/\/+$/, '')}/`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+    <link rel="canonical" href={new URL(target, Astro.site).href} />
+    {/* The script keeps ?query and #hash; the meta tag covers visitors without it. */}
+    <script is:inline define:vars={{ target }}>location.replace(target + location.search + location.hash);</script>
+    <meta http-equiv="refresh" content={`1; url=${target}`} />
+  </head>
+  <body>
+    <a href={target}>{new URL(target, Astro.site).href}</a>
+  </body>
+</html>

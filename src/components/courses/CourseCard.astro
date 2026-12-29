@@ -6,20 +6,21 @@ import { getLangFromUrl, pathFor, useTranslations } from '../../i18n/ui';
 
 interface Props {
   course: Course;
+  level?: 'h2' | 'h3';
 }
-const { course } = Astro.props;
+const { course, level = 'h3' } = Astro.props;
 const { data } = course;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Card tone={data.status === 'current' ? 'sun' : 'sky'} title={data.title[lang]} href={pathFor('courses', lang, course.id)}>
+<Card tone="teaching" level={level} title={data.title[lang]} href={pathFor('courses', lang, course.id)}>
   <div slot="top" class="badges">
-    <Badge tone={data.status === 'current' ? 'accent' : 'neutral'}>{t(`courses.${data.status}`)}</Badge>
+    <Badge tone={data.status === 'current' ? 'tone' : 'neutral'}>{t(`courses.${data.status}`)}</Badge>
     <Badge>{data.year}</Badge>
     {data.draft && <Badge>{t('courses.draft')}</Badge>}
   </div>
-  <p class="muted">{data.summary[lang]}</p>
+  <p>{data.summary[lang]}</p>
 </Card>
 
 <style>

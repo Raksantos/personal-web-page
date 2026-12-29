@@ -1,0 +1,36 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import data from '../../data/projects.json';
+import type { Project } from '../../data/types';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const projects = data as Project[];
+const t = useTranslations(getLangFromUrl(Astro.url));
+const groups = (['registered', 'institutional'] as const)
+  .map((key) => ({ key, items: projects.filter((project) => project.group === key) }))
+  .filter((group) => group.items.length > 0);
+---
+
+<PageHeader title={t('proj.title')} intro={t('proj.intro')} />
+{projects.length === 0 && <p class="muted">{t('proj.empty')}</p>}
+{
+  groups.map((group) => (
+    <section>
+      <h2>{t(`proj.${group.key}`)}</h2>
+      <div class="grid">{group.items.map((project) => <ProjectCard project={project} />)}</div>
+    </section>
+  ))
+}
+
+<style>
+  section {
+    margin-bottom: var(--space-7);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: var(--space-4);
+  }
+</style>

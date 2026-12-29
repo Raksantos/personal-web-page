@@ -1,8 +1,8 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import CourseView from '../../../../components/views/CourseView.astro';
-import { getCourses } from '../../../../lib/courses';
-import { pathFor } from '../../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import CourseView from '../../../components/views/CourseView.astro';
+import { getCourses } from '../../../lib/courses';
+import { pathFor } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
   return (await getCourses()).map((course) => ({ params: { course: course.id }, props: { course } }));

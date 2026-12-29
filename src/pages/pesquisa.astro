@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import ResearchView from '../components/views/ResearchView.astro';
+import research from '../data/research.json';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Base title={t('nav.research')} description={research.intro[lang]}>
+  <ResearchView />
+</Base>

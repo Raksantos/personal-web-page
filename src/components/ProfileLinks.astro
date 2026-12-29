@@ -22,7 +22,7 @@ const entries = Object.entries(labels)
     <ul class="link-row">
       {entries.map(([label, href]) => (
         <li>
-          <a class="pill" href={href} rel="me noopener" target={href.startsWith('mailto:') ? undefined : '_blank'}>
+          <a href={href} rel="me noopener" target={href.startsWith('mailto:') ? undefined : '_blank'}>
             {label}
           </a>
         </li>
@@ -30,3 +30,20 @@ const entries = Object.entries(labels)
     </ul>
   )
 }
+
+<style>
+  ul {
+    gap: 0 var(--space-4);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+</style>

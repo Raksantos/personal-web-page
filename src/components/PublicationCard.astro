@@ -1,0 +1,209 @@
+---
+import Badge from './ui/Badge.astro';
+import Icon from './ui/Icon.astro';
+import type { Publication } from '../data/types';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { bibtex, doiUrl, isOwner, isScholarRecord, primaryLink } from '../lib/publications';
+
+interface Props {
+  pub: Publication;
+  /** Year on the card, for lists that are not grouped by year. */
+  showYear?: boolean;
+  /** Abstract and BibTeX. */
+  detailed?: boolean;
+}
+const { pub, showYear = false, detailed = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const href = primaryLink(pub);
+// An abstract that exists in one language only is shown as it is, marked as such.
+const abstractLang = pub.abstract?.[lang] ? lang : pub.abstract?.en ? 'en' : pub.abstract?.pt ? 'pt' : null;
+const links = [
+  { label: 'DOI', url: doiUrl(pub) },
+  { label: isScholarRecord(pub.url) ? t('pub.scholar') : t('pub.record'), url: pub.url },
+  { label: 'PDF', url: pub.pdf },
+  { label: t('pub.code'), url: pub.code },
+].filter((link) => link.url);
+---
+
+<article class="tone-publications">
+  <p class="badges">
+    {showYear && <span class="mono">{pub.year}</span>}
+    <Badge tone="tone">{t(`pub.type.${pub.type}`)}</Badge>
+    {pub.topics?.map((topic) => <Badge>{t(`topic.${topic}`)}</Badge>)}
+  </p>
+  <h3 lang={/[ãçõ]/i.test(pub.title) ? 'pt-BR' : 'en'}>
+    {href ? <a href={href} target="_blank" rel="noopener">{pub.title}</a> : pub.title}
+  </h3>
+  <p class="meta">
+    {pub.authors.map((author, i) => <>{i > 0 && ', '}{isOwner(author) ? <strong>{author}</strong> : author}</>)}
+  </p>
+  <p class="meta">
+    {pub.venue && <em>{pub.venue}</em>}
+    {typeof pub.citations === 'number' && pub.citations > 0 && <> · {t('pub.citedBy')} {pub.citations}</>}
+  </p>
+  {
+    detailed && (
+      <div class="actions">
+        {links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener">{link.label}<Icon name="external" size={14} /></a>
+        ))}
+        {abstractLang && (
+          <details>
+            <summary>{t('pub.abstract')}</summary>
+            {abstractLang !== lang && <p class="note">{t('pub.abstractLang')}</p>}
+            <p lang={abstractLang === 'pt' ? 'pt-BR' : 'en'}>{pub.abstract?.[abstractLang]}</p>
+          </details>
+        )}
+        <details>
+          <summary>BibTeX</summary>
+          <pre tabindex="0">{bibtex(pub)}</pre>
+          <button class="js-only" type="button" data-copy><Icon name="copy" size={16} />{t('pub.copy')}</button>
+          <span class="feedback" role="status" data-ok={t('pub.copied')} data-fail={t('pub.copyFailed')}></span>
+        </details>
+      </div>
+    )
+  }
+</article>
+
+<style>
+  article {
+    padding-block: var(--space-5);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .badges .mono {
+    margin-right: var(--space-1);
+    color: var(--tone);
+  }
+
+  h3 {
+    max-width: 52rem;
+    margin-bottom: var(--space-2);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  h3 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--tone);
+    text-decoration: underline;
+  }
+
+  .meta {
+    margin: 0;
+    max-width: 52rem;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  .meta strong {
+    color: var(--fg);
+    font-weight: 650;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  .actions a,
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    color: var(--tone);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .actions a:hover,
+  summary:hover {
+    text-decoration: underline;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    width: 1ch;
+    font-family: var(--font-mono);
+  }
+
+  details[open] summary::after {
+    content: '−';
+  }
+
+  /* An open panel takes its own line instead of squeezing the buttons. */
+  details[open] {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  details p {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-3);
+  }
+
+  .note {
+    color: var(--fg-muted);
+    font-style: italic;
+  }
+
+  pre {
+    overflow-x: auto;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--tone);
+  }
+
+  .feedback {
+    margin-left: var(--space-3);
+    color: var(--fg-muted);
+  }
+</style>

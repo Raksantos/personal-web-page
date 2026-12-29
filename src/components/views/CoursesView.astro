@@ -1,5 +1,6 @@
 ---
 import CourseCard from '../courses/CourseCard.astro';
+import PageHeader from '../ui/PageHeader.astro';
 import { getCourses } from '../../lib/courses';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 
@@ -9,9 +10,9 @@ const courses = await getCourses();
 const years = [...new Set(courses.map((c) => c.data.year))].sort((a, b) => b - a);
 ---
 
-<section class="section">
-  <h1>{t('courses.title')}</h1>
-  <p class="muted prose">{t('courses.intro')}</p>
+<PageHeader title={t('courses.title')} intro={t('courses.intro')} />
+
+<div class="tone-teaching">
   {courses.length === 0 && <p class="muted">{t('courses.empty')}</p>}
 
   {
@@ -26,10 +27,15 @@ const years = [...new Set(courses.map((c) => c.data.year))].sort((a, b) => b - a
       </>
     ))
   }
-</section>
+</div>
 
 <style>
   h2 {
+    margin: 0 0 var(--space-4);
+    color: var(--tone);
+  }
+
+  .grid + h2 {
     margin-top: var(--space-6);
   }
 

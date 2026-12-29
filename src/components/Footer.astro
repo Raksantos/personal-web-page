@@ -1,5 +1,6 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import ProfileLinks from './ProfileLinks.astro';
+import { getLangFromUrl, navLabelKey, navOrder, pathFor, useTranslations } from '../i18n/ui';
 import profile from '../data/profile.json';
 
 const lang = getLangFromUrl(Astro.url);
@@ -8,25 +9,85 @@ const year = new Date().getFullYear();
 ---
 
 <footer>
-  <div class="wrap inner">
-    <span>© {year} {profile.name}</span>
-    <span>{t('footer.builtWith')}</span>
+  <div class="wrap">
+    <div class="columns">
+      <div>
+        <p class="name">{profile.name}</p>
+        <p class="muted">{profile.affiliation[lang]}</p>
+      </div>
+      <nav aria-label={t('footer.pages')}>
+        <h2>{t('footer.pages')}</h2>
+        <ul class="link-row">
+          {navOrder.map((key) => <li><a href={pathFor(key, lang)}>{t(navLabelKey[key])}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2>{t('section.profiles')}</h2>
+        <ProfileLinks />
+      </div>
+    </div>
+    <p class="legal muted">
+      <span>© {year} {profile.name}</span>
+      <span>{t('footer.builtWith')}</span>
+    </p>
   </div>
 </footer>
 
 <style>
   footer {
-    background: #17232b;
-    color: #fff;
-    margin-top: 3rem;
-    padding-block: 1.75rem;
-    font-size: 0.88rem;
+    padding-block: var(--space-7) var(--space-5);
+    border-top: 1px solid var(--border);
+    font-size: var(--text-sm);
   }
 
-  .inner {
+  .columns {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    gap: var(--space-6) var(--space-7);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .name,
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .link-row {
+    gap: 0 var(--space-4);
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .legal {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

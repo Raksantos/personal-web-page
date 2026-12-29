@@ -20,12 +20,14 @@ runtime — no external service is contacted when a visitor loads the page.
 
 | File | What it holds | Who writes it |
 |---|---|---|
-| `profile.json` | Name, headline, bio, interests, profile links | You |
+| `profile.json` | Name, headline, tagline, affiliations, bio, interests, profile links | You |
 | `publications.json` | Publication list | Lattes + Scholar scripts, plus hand edits |
 | `education.json` | Degrees | Lattes script |
 | `advising.json` | Thesis supervisions and examination boards | Lattes script |
 | `experience.json` | Professional and research positions | You |
 | `patents.json` | Patents and registered software | You |
+| `research.json` | Research question, current lines, other areas | You |
+| `projects.json` | Registered software and institutional projects | You |
 | `metrics.json` | Citations, h-index, i10 | Scholar script |
 
 Prose fields are bilingual objects: `{ "en": "...", "pt": "..." }`. Structural
@@ -36,8 +38,8 @@ the full shape.
 
 1. Fill `links` in `src/data/profile.json` (Scholar, Lattes, ResearchGate, LinkedIn, ORCID).
 2. Rewrite `bio`, `headline`, `affiliation` and `interests` in both languages.
-3. Drop a photo at `public/avatar.jpg` (any name works — set `avatar` in `profile.json`;
-   if the file is missing the site falls back to your initials).
+3. Drop a photo in `public/` and set `avatar` in `profile.json`. Use a 480×600 WebP;
+   if the file is missing the page shows no photo.
 4. Optional: drop a CV PDF in `public/` and set `cv` in `profile.json`.
 5. Import your publications (below).
 
@@ -80,6 +82,25 @@ links from `profile.json` — write the corresponding summary text into `bio` by
 Add an object to `publications.json` or `projects.json` with `"source": "manual"`.
 The import scripts never overwrite the bibliographic fields of a `manual` entry.
 
+### Curating publications
+
+These fields are yours; the import scripts keep them:
+
+- `featured: true` puts the entry on the home page.
+- `topics` feeds the topic filter and the related list on the research page: `reinforcement`,
+  `multiagent`, `education`, `health` or `systems`. New imports arrive without it. A new topic
+  needs an entry in `src/data/types.ts`, labels in `src/i18n/ui.ts` and a place in `PublicationFilters.astro`.
+- `abstract` shows as an expandable panel. If only one language exists, the other page shows it with a note.
+- `pdf` and `code` add links to the entry.
+
+If your name appears with a new spelling, add it to `authorNames` in `profile.json` to have it highlighted.
+
+### Projects
+
+Each entry in `projects.json` has a `group` (`registered` or `institutional`), bilingual `title` and
+`summary`, and optional `organization`, `role`, `technologies` and `links`. `patents` and `publications` list
+ids from those files; an unknown id fails the build. `featured: true` puts it on the home page.
+
 ## Deployment
 
 Push to `main` — `.github/workflows/deploy.yml` builds and publishes.
@@ -96,10 +117,13 @@ it works locally and 404s in production.
 1. Add a segment pair to `routes` in `src/i18n/ui.ts` (and to `navOrder` for the nav).
 2. Add the labels to both `ui.en` and `ui.pt`.
 3. Create the view in `src/components/views/` and two thin route files:
-   `src/pages/<slug>.astro` and `src/pages/pt/<slug-pt>.astro`.
+   `src/pages/<slug-pt>.astro` and `src/pages/en/<slug>.astro`.
 
-The CV is split in two: `/cv` is the academic record (education, patents,
-supervisions, examination boards, Lattes link) and `/resume` is the professional
+Portuguese is the default language and sits at the root; English sits under `/en`. The old
+addresses (`/pt/…`, `/publications`…) forward to the new ones.
+
+The CV is split in two: `/cv` (`/en/cv`) is the academic record (education, patents,
+supervisions, examination boards, Lattes link) and `/curriculo-profissional` (`/en/resume`) is the professional
 one (positions held, PDF download).
 
 ## Resume PDF
@@ -115,7 +139,7 @@ Cada disciplina é uma pasta em `src/content/courses/`; o nome da pasta vira o e
 ```
 src/content/courses/informatica-aplicada/
   index.md                 # dados da disciplina; o corpo é a ementa
-  lessons/planilhas.md     # uma aula: /pt/disciplinas/informatica-aplicada/planilhas
+  lessons/planilhas.md     # uma aula: /disciplinas/informatica-aplicada/planilhas
 ```
 
 **Publicar uma aula:** crie o arquivo em `lessons/` e dê push em `main` (ou edite direto pelo site do GitHub). O deploy é automático; se algo estiver errado, ele para e a versão anterior continua no ar.

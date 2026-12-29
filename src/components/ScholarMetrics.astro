@@ -1,0 +1,139 @@
+---
+import Icon from './ui/Icon.astro';
+import metrics from '../data/metrics.json';
+import profile from '../data/profile.json';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  level?: 'h2' | 'h3';
+  /** One line instead of a card. */
+  inline?: boolean;
+}
+const { level: Heading = 'h2', inline = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const items = [
+  { label: t('metrics.citations'), value: metrics.citations },
+  { label: t('metrics.hindex'), value: metrics.hIndex },
+  { label: t('metrics.i10'), value: metrics.i10Index },
+].filter((item) => typeof item.value === 'number');
+
+const updated = metrics.updatedAt
+  ? new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(
+      new Date(metrics.updatedAt),
+    )
+  : null;
+---
+
+<section class:list={['metrics', 'tone-publications', { inline }]}>
+  <Heading>{t('metrics.title')}</Heading>
+  {
+    items.length > 0 ? (
+      <dl>
+        {items.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <p>{t('metrics.empty')}</p>
+    )
+  }
+  {items.length > 0 && updated && <p>{t('metrics.updated')} {updated}</p>}
+  {
+    profile.links.scholar && (
+      <a class="more" href={profile.links.scholar} target="_blank" rel="noopener">
+        {t('metrics.link')}<Icon name="external" size={16} />
+      </a>
+    )
+  }
+</section>
+
+<style>
+  .metrics {
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  h2,
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  dl {
+    margin: 0 0 var(--space-3);
+  }
+
+  dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt,
+  p {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .more {
+    font-size: var(--text-sm);
+  }
+
+  .inline,
+  .inline dl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .inline {
+    padding: var(--space-2) var(--space-5);
+  }
+
+  .inline :is(h2, dl) {
+    margin: 0;
+  }
+
+  .inline h2 {
+    font-size: 1rem;
+  }
+
+  .inline dl div {
+    gap: var(--space-2);
+    border: 0;
+  }
+
+  .inline dd {
+    font-size: 1.2rem;
+  }
+
+  .inline .more {
+    margin-left: auto;
+  }
+
+  @media (max-width: 640px) {
+    .inline .more {
+      margin-left: 0;
+    }
+  }
+</style>

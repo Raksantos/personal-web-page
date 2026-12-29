@@ -1,47 +1,40 @@
-@import '@fontsource-variable/gabarito/wght.css';
-@import '@fontsource-variable/nunito-sans/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
 /* Base.astro resolves the theme (stored choice, else system) into
-   html[data-theme] before first paint. Without JS the site stays light. */
+   html[data-theme] before first paint. Without JS the site stays light.
+   Hex values live in this file only; components use the tokens. */
 :root {
   color-scheme: light;
 
-  --bg: #fffaf0;
-  --bg-elev: #ffffff;
-  --fg: #17232b;
-  --fg-muted: #46565f;
-  --fg-subtle: #5a6a72;
-  --border: #dcd8cb;
-  --accent: #0f5266;
-  --accent-strong: #0a3b4a;
-  --accent-soft: #dff1f3;
+  --bg: #f5f8f9;
+  --surface: #ffffff;
+  --surface-alt: #e8f0f3;
+  --fg: #16252d;
+  --fg-muted: #465c68;
+  --border: #ccd9df;
+  --border-strong: #71858f;
+  --focus: #a23e29;
+
+  /* One accent per area. They carry text, so both themes pass 4.5:1. */
+  --research: #176773;
+  --publications: #815000;
+  --teaching: #a23e29;
   --on-accent: #ffffff;
-  --tag-bg: #ece9df;
-  --focus: #e0603f;
 
-  /* Colour fields */
-  --sky: #8fd6dd;
-  --sky-shade: #7ac9d1;
-  --desk: #fffaf0;
-  --deep: #0f5266;
-  --deep-hover: #1a667d;
-  --sand: #f9dc94;
+  --accent: var(--research);
+  --tone: var(--research);
 
-  /* Same in both themes: always paired with --ink text */
-  --ink: #17232b;
-  --sun-solid: #f6b83c;
-  --coral-solid: #f08a6b;
-  --sky-solid: #8fd6dd;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
 
-  --font-sans: 'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Gabarito Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
-
+  --text-xs: 0.8125rem;
   --text-sm: 0.9rem;
   --text-md: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem);
+  --text-lg: 1.2rem;
+  --text-xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -50,36 +43,48 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4.5rem;
+  --section: clamp(3rem, 6vw, 5rem);
 
-  --shadow: 0 8px 24px rgb(10 40 50 / 16%);
   --measure: 68ch;
   --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 180ms ease;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #10191e;
-  --bg-elev: #18242a;
-  --fg: #edf1ef;
-  --fg-muted: #b3c0c4;
-  --fg-subtle: #94a4a9;
-  --border: #2c3b42;
-  --accent: #8fd6dd;
-  --accent-strong: #b5e6ea;
-  --accent-soft: #1b343c;
-  --on-accent: #10191e;
-  --tag-bg: #25343b;
-  --focus: #f08a6b;
+  --bg: #0d151b;
+  --surface: #17252d;
+  --surface-alt: #1c3945;
+  --fg: #e8f0f2;
+  --fg-muted: #9daeb8;
+  --border: #2b3c46;
+  --border-strong: #6b808c;
+  --focus: #f4b95f;
 
-  --sky: #17414c;
-  --sky-shade: #1f4f5b;
-  --desk: #c9c2b2;
-  --deep: #0c2f3a;
-  --deep-hover: #17414c;
-  --sand: #33290f;
-  --shadow: none;
+  --research: #8ed5db;
+  --publications: #f4b95f;
+  --teaching: #ed9278;
+  --on-accent: #0d151b;
+}
+
+/* `--accent` and `--tone` hold a var(), so re-resolve them where they are set. */
+.tone-research { --tone: var(--research); }
+.tone-publications { --tone: var(--publications); }
+.tone-teaching { --tone: var(--teaching); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 *,
@@ -88,13 +93,16 @@
   box-sizing: border-box;
 }
 
+/* Keeps a focused element clear of the sticky header. */
+html { scroll-padding-top: 5rem; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--text-md);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -102,15 +110,16 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.12;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
   margin: 0 0 0.4em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-h1 { font-size: var(--text-2xl); }
+h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); }
 h2 { font-size: var(--text-xl); }
-h3 { font-size: 1.08rem; }
+h3 { font-size: var(--text-lg); }
 
 p { margin: 0 0 1em; }
 
@@ -125,25 +134,43 @@ a:hover { text-decoration-thickness: 2px; }
 ul { padding-left: 1.1em; }
 
 .wrap {
-  width: min(100% - 2.5rem, 72rem);
+  width: min(100% - 2.5rem, 73rem);
   margin-inline: auto;
 }
+
+main.wrap { padding-bottom: var(--space-7); }
 
 .prose { max-width: var(--measure); }
 
 .section {
-  padding-block: var(--space-7);
-  border-top: 1px solid var(--border);
+  padding-block: var(--section);
 }
 
-.section:first-of-type { border-top: 0; }
+/* Stacked sections in a course page are short: tighter, with a rule between. */
+.with-sidebar .section,
+.section.ruled { padding-block: var(--space-7); }
+.section.ruled + .section.ruled { border-top: 1px solid var(--border); }
 
 .section-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-2) var(--space-5);
   flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.section-head h2 { margin: 0; }
+
+.lead {
+  max-width: var(--measure);
+  font-size: var(--text-lg);
+  color: var(--fg-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
 }
 
 .muted { color: var(--fg-muted); }
@@ -158,44 +185,85 @@ ul { padding-left: 1.1em; }
 }
 
 .tag {
-  background: var(--tag-bg);
-  color: var(--fg-muted);
-  border-radius: 8px;
-  padding: 0.15rem 0.65rem;
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-
-.card {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.2rem;
+  background: var(--surface-alt);
+  color: var(--fg);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .link-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: var(--space-2) var(--space-3);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.pill {
-  display: inline-block;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  border-radius: 10px;
-  padding: 0.3rem 0.85rem;
-  font-size: 0.9rem;
+/* Text link with an arrow, used for "see all" and similar. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--tone);
+  font-weight: 550;
   text-decoration: none;
-  color: var(--fg);
 }
 
-.pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.more:hover { text-decoration: underline; }
+
+/* Entries of the two CV pages. */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 52rem;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.timeline .when {
+  padding-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--tone);
+}
+
+.timeline h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md);
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+
+.timeline p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+@media (max-width: 640px) {
+  .timeline li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Controls that only work with JavaScript stay out of the page without it. */
+html:not(.js) .js-only { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip-link {
@@ -206,7 +274,7 @@ ul { padding-left: 1.1em; }
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-  background: var(--bg-elev);
+  background: var(--surface);
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius);
   z-index: 10;
@@ -227,6 +295,7 @@ ul { padding-left: 1.1em; }
 }
 
 .with-sidebar > aside { padding-top: var(--space-7); }
+.with-sidebar > :not(aside) { min-width: 0; }
 
 @media (max-width: 860px) {
   .with-sidebar { grid-template-columns: minmax(0, 1fr); }
@@ -262,7 +331,7 @@ ul { padding-left: 1.1em; }
 }
 
 .content :not(pre) > code {
-  background: var(--tag-bg);
+  background: var(--surface-alt);
   border-radius: 4px;
   padding: 0.1em 0.35em;
 }
