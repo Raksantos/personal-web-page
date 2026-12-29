@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-board-modernizacao-tecnica-de-backends-com",
+    "kind": "board",
+    "level": {
+      "en": "Undergraduate thesis (TCC)",
+      "pt": "TCC (graduação)"
+    },
+    "title": "Modernização Técnica de backends com legado acidental assistida por LLMs",
+    "student": "Iasmin Cristina Borba",
+    "institution": "Universidade Federal de Alagoas — Engenharia de Computação",
+    "year": 2026,
+    "status": "completed",
+    "source": "manual"
+  },
+  {
     "id": "2026-board-classificacao-automatica-de-videos-curtos",
     "kind": "board",
     "level": {
