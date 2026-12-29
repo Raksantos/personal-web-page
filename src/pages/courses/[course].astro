@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import CourseView from '../../components/views/CourseView.astro';
+import { getCourses } from '../../lib/courses';
+import { pathFor } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  return (await getCourses()).map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+const { course } = Astro.props;
+---
+
+<Base
+  title={course.data.title.en}
+  description={course.data.summary.en}
+  alternate={pathFor('courses', 'pt', course.id)}
+>
+  <CourseView course={course} />
+</Base>

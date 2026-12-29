@@ -1,0 +1,80 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import profile from '../data/profile.json';
+import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// The avatar is optional: drop a file in public/ and set `avatar` in profile.json.
+// Resolve from the project root, not `import.meta.url`: at build time this module
+// runs from a bundled chunk, so the relative path silently missed public/.
+const hasAvatar = Boolean(profile.avatar) && existsSync(join(process.cwd(), 'public', profile.avatar));
+const interests = profile.interests[lang] ?? [];
+const bio = profile.bio[lang] ?? [];
+---
+
+<section class="about">
+  <div class:list={['wrap', { photo: hasAvatar }]}>
+    {hasAvatar && <img src={withBase(profile.avatar)} alt={profile.name} width="240" height="300" />}
+    <div>
+      <h2>{t('section.about')}</h2>
+      <div class="prose">{bio.map((paragraph) => <p>{paragraph}</p>)}</div>
+      {
+        interests.length > 0 && (
+          <>
+            <h3>{t('hero.interests')}</h3>
+            <ul class="tag-row">
+              {interests.map((item) => <li class="tag">{item}</li>)}
+            </ul>
+          </>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--sand);
+    padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  }
+
+  .photo {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+  }
+
+  h3 {
+    margin-top: var(--space-5);
+  }
+
+  .tag {
+    background: var(--bg-elev);
+    color: var(--fg);
+  }
+
+  @media (max-width: 760px) {
+    .photo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    img {
+      max-width: 180px;
+    }
+  }
+</style>

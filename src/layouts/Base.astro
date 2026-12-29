@@ -8,9 +8,13 @@ import { getLangFromUrl, useTranslations, withBase } from '../i18n/ui';
 interface Props {
   title: string;
   description?: string;
+  /** This page in the other language, when it is not simply the same route key. */
+  alternate?: string;
+  /** Full-width page: the view brings its own `.wrap` containers. */
+  bleed?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, alternate, bleed = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const pageTitle = title ? `${title} — ${profile.name}` : profile.name;
@@ -21,6 +25,20 @@ const metaDescription = description ?? profile.headline[lang];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Runs before first paint, so the page never flashes the wrong theme.
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const stored = () => {
+          try { return localStorage.getItem('theme'); } catch { return null; }
+        };
+        const apply = () => { root.dataset.theme = stored() ?? (system.matches ? 'dark' : 'light'); };
+        root.classList.add('js');
+        apply();
+        system.addEventListener('change', apply);
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
     <meta property="og:title" content={pageTitle} />
@@ -31,8 +49,8 @@ const metaDescription = description ?? profile.headline[lang];
   </head>
   <body>
     <a class="skip-link" href="#main">{t('a11y.skip')}</a>
-    <Nav />
-    <main id="main" class="wrap">
+    <Nav alternate={alternate} />
+    <main id="main" class:list={{ wrap: !bleed }}>
       <slot />
     </main>
     <Footer />

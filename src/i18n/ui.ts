@@ -10,6 +10,7 @@ export const defaultLang: Lang = 'en';
 /** Logical page keys -> URL segment per language. '' is the home page. */
 export const routes = {
   home: { en: '', pt: '' },
+  courses: { en: 'courses', pt: 'disciplinas' },
   publications: { en: 'publications', pt: 'publicacoes' },
   cv: { en: 'cv', pt: 'cv' },
   resume: { en: 'resume', pt: 'curriculo-profissional' },
@@ -22,10 +23,8 @@ export const ui = {
     'a11y.skip': 'Skip to content',
     'nav.home': 'Home',
     'nav.publications': 'Publications',
-    'nav.cv': 'Academic CV',
-    'nav.resume': 'Professional CV',
+    'nav.cv': 'CV',
     'hero.interests': 'Research interests',
-    'hero.contact': 'Get in touch',
     'metrics.title': 'Google Scholar',
     'metrics.citations': 'Citations',
     'metrics.hindex': 'h-index',
@@ -60,16 +59,38 @@ export const ui = {
     'cv.advisor': 'Advisor',
     'cv.coadvisor': 'Co-advisor',
     'footer.builtWith': 'Built with Astro. Source on GitHub.',
+    'nav.courses': 'Courses',
+    'nav.menu': 'Menu',
+    'nav.theme': 'Toggle dark mode',
+    'nav.breadcrumb': 'Breadcrumb',
+    'section.about': 'About me',
+    'door.publications': 'Articles on AI, education and health',
+    'door.courses': 'Lessons and materials, by course',
+    'door.cv': 'Education, experience and supervision',
+    'cv.tab': 'Academic',
+    'resume.tab': 'Professional',
+    'courses.title': 'Courses',
+    'courses.intro': 'Courses I teach, by school year. Lessons are published in Portuguese.',
+    'courses.current': 'Current',
+    'courses.past': 'Previous',
+    'courses.empty': 'No courses published yet.',
+    'courses.ptOnly': 'Lessons and materials for this course are in Portuguese.',
+    'courses.goToPt': 'Go to the lessons (in Portuguese)',
+    'courses.draft': 'Draft',
+    'course.class': 'Class',
+    'course.year': 'School year',
+    'course.workload': 'Workload',
+    'notFound.title': 'Page not found',
+    'notFound.text': 'This address does not exist or has moved.',
+    'notFound.home': 'Back to the home page',
     'lang.switch': 'Português',
   },
   pt: {
     'a11y.skip': 'Pular para o conteúdo',
     'nav.home': 'Início',
     'nav.publications': 'Publicações',
-    'nav.cv': 'Currículo Acadêmico',
-    'nav.resume': 'Currículo Profissional',
+    'nav.cv': 'Currículo',
     'hero.interests': 'Interesses de pesquisa',
-    'hero.contact': 'Fale comigo',
     'metrics.title': 'Google Scholar',
     'metrics.citations': 'Citações',
     'metrics.hindex': 'índice h',
@@ -104,6 +125,30 @@ export const ui = {
     'cv.advisor': 'Orientador',
     'cv.coadvisor': 'Coorientador',
     'footer.builtWith': 'Feito com Astro. Código no GitHub.',
+    'nav.courses': 'Disciplinas',
+    'nav.menu': 'Menu',
+    'nav.theme': 'Alternar modo escuro',
+    'nav.breadcrumb': 'Trilha de navegação',
+    'section.about': 'Sobre mim',
+    'door.publications': 'Artigos sobre IA, educação e saúde',
+    'door.courses': 'Aulas e materiais, por disciplina',
+    'door.cv': 'Formação, experiência e orientações',
+    'cv.tab': 'Acadêmico',
+    'resume.tab': 'Profissional',
+    'courses.title': 'Disciplinas',
+    'courses.intro': 'Disciplinas que leciono, por ano letivo, com aulas e materiais abertos.',
+    'courses.current': 'Atual',
+    'courses.past': 'Anterior',
+    'courses.empty': 'Nenhuma disciplina publicada ainda.',
+    'courses.ptOnly': 'As aulas e os materiais desta disciplina estão em português.',
+    'courses.goToPt': 'Ir para as aulas',
+    'courses.draft': 'Rascunho',
+    'course.class': 'Turma',
+    'course.year': 'Ano letivo',
+    'course.workload': 'Carga horária',
+    'notFound.title': 'Página não encontrada',
+    'notFound.text': 'Este endereço não existe ou mudou de lugar.',
+    'notFound.home': 'Voltar ao início',
     'lang.switch': 'English',
   },
 } as const;
@@ -146,10 +191,10 @@ export function withBase(path: string): string {
   return joined.replace(/\/+$/, '') || '/';
 }
 
-/** URL for a logical page in a given language, base included. */
-export function pathFor(key: RouteKey, lang: Lang): string {
+/** URL for a logical page in a given language, base included. `rest` adds sub-pages. */
+export function pathFor(key: RouteKey, lang: Lang, ...rest: string[]): string {
   const segment = routes[key][lang];
-  const parts = [lang === defaultLang ? '' : lang, segment].filter(Boolean);
+  const parts = [lang === defaultLang ? '' : lang, segment, ...rest].filter(Boolean);
   return withBase(parts.join('/'));
 }
 
@@ -164,11 +209,13 @@ export function routeKeyFromUrl(url: URL): RouteKey {
   return found ?? 'home';
 }
 
-export const navOrder: RouteKey[] = ['home', 'publications', 'cv', 'resume'];
+/** `resume` is absent on purpose: it is a tab inside the CV (CvTabs). */
+export const navOrder: RouteKey[] = ['home', 'publications', 'courses', 'cv'];
 
 export const navLabelKey: Record<RouteKey, UIKey> = {
   home: 'nav.home',
+  courses: 'nav.courses',
   publications: 'nav.publications',
   cv: 'nav.cv',
-  resume: 'nav.resume',
+  resume: 'nav.cv',
 };

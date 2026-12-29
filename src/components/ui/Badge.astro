@@ -1,0 +1,26 @@
+---
+interface Props {
+  tone?: 'neutral' | 'accent';
+}
+const { tone = 'neutral' } = Astro.props;
+---
+
+<span class:list={['badge', tone]}><slot /></span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>

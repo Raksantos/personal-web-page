@@ -1,0 +1,53 @@
+---
+import Badge from '../ui/Badge.astro';
+import { isExternal, materialHref, type Material } from '../../lib/courses';
+
+interface Props {
+  materials: Material[];
+}
+const { materials } = Astro.props;
+
+const kinds: Record<Material['kind'], string> = {
+  slides: 'Slides',
+  exercise: 'Exercício',
+  video: 'Vídeo',
+  reading: 'Leitura',
+  file: 'Arquivo',
+  link: 'Link',
+};
+---
+
+<ul>
+  {
+    materials.map((item) => (
+      <li>
+        <Badge>{kinds[item.kind]}</Badge>
+        <a
+          href={materialHref(item.url)}
+          target={isExternal(item.url) ? '_blank' : undefined}
+          rel={isExternal(item.url) ? 'noopener' : undefined}
+        >
+          {item.title}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--measure);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+</style>

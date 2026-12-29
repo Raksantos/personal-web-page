@@ -1,4 +1,5 @@
 ---
+import CvTabs from '../CvTabs.astro';
 import ProfileLinks from '../ProfileLinks.astro';
 import advising from '../../data/advising.json';
 import education from '../../data/education.json';
@@ -33,6 +34,7 @@ function advisingMeta(item: Advising): string {
 ---
 
 <section class="section">
+  <CvTabs />
   <h1>{t('cv.title')}</h1>
 
   {

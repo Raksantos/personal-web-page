@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import Badge from '../ui/Badge.astro';
+import Breadcrumb from '../ui/Breadcrumb.astro';
+import CourseNav from '../courses/CourseNav.astro';
+import MaterialList from '../courses/MaterialList.astro';
+import { formatDate, getLessons, lessonSlug, type Course, type Lesson } from '../../lib/courses';
+import { pathFor } from '../../i18n/ui';
+
+// Portuguese-only page, so its labels live here instead of i18n/ui.ts.
+interface Props {
+  course: Course;
+  lesson: Lesson;
+}
+const { course, lesson } = Astro.props;
+const { data } = lesson;
+const { Content } = await render(lesson);
+
+const lessons = await getLessons(course);
+const index = lessons.findIndex((item) => item.id === lesson.id);
+const previous = lessons[index - 1];
+const next = lessons[index + 1];
+const href = (item: Lesson) => pathFor('courses', 'pt', course.id, lessonSlug(item));
+---
+
+<div class="with-sidebar">
+<aside><CourseNav course={course} lessons={lessons} current={lesson.id} /></aside>
+<article class="section">
+  <Breadcrumb
+    items={[
+      { label: 'Disciplinas', href: pathFor('courses', 'pt') },
+      { label: course.data.title.pt, href: pathFor('courses', 'pt', course.id) },
+      { label: `Aula ${data.order}` },
+    ]}
+  />
+  <header>
+    <h1>{data.title}</h1>
+    <p class="lead prose">{data.summary}</p>
+    <p class="meta">
+      <span>Aula {data.order}</span>
+      {data.date && <time datetime={data.date.toISOString().slice(0, 10)}>· {formatDate(data.date)}</time>}
+      {data.draft && <Badge>Rascunho</Badge>}
+    </p>
+  </header>
+
+  {
+    data.materials.length > 0 && (
+      <section class="materials">
+        <h2>Materiais da aula</h2>
+        <MaterialList materials={data.materials} />
+      </section>
+    )
+  }
+
+  <div class="content"><Content /></div>
+
+  {
+    (previous || next) && (
+      <nav class="pager" aria-label="Aulas">
+        {previous && <a href={href(previous)} rel="prev"><span>Aula anterior</span>{previous.data.title}</a>}
+        {next && <a class="next" href={href(next)} rel="next"><span>Próxima aula</span>{next.data.title}</a>}
+      </nav>
+    )
+  }
+</article>
+</div>
+
+<style>
+  header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    max-width: 24ch;
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+
+  .materials {
+    margin-bottom: var(--space-7);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .pager a {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .pager a:hover {
+    border-color: var(--accent);
+  }
+
+  .pager span {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--fg-muted);
+  }
+
+  .next {
+    text-align: right;
+  }
+</style>

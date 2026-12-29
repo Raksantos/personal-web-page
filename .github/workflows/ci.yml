@@ -1,0 +1,24 @@
+name: Check
+
+# Validates lessons and links before they reach main. Pushing to main runs the
+# same steps in deploy.yml and then publishes.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.12
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check

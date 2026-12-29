@@ -1,0 +1,41 @@
+---
+import CourseCard from '../courses/CourseCard.astro';
+import { getCourses } from '../../lib/courses';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const courses = await getCourses();
+const years = [...new Set(courses.map((c) => c.data.year))].sort((a, b) => b - a);
+---
+
+<section class="section">
+  <h1>{t('courses.title')}</h1>
+  <p class="muted prose">{t('courses.intro')}</p>
+  {courses.length === 0 && <p class="muted">{t('courses.empty')}</p>}
+
+  {
+    years.map((year) => (
+      <>
+        <h2>{year}</h2>
+        <div class="grid">
+          {courses.filter((c) => c.data.year === year).map((course) => (
+            <CourseCard course={course} />
+          ))}
+        </div>
+      </>
+    ))
+  }
+</section>
+
+<style>
+  h2 {
+    margin-top: var(--space-6);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+  }
+</style>

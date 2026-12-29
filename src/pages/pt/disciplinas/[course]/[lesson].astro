@@ -1,0 +1,30 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import LessonView from '../../../../components/views/LessonView.astro';
+import { getCourses, getLessons, lessonSlug } from '../../../../lib/courses';
+import { pathFor } from '../../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  const pages = await Promise.all(
+    courses.map(async (course) =>
+      (await getLessons(course)).map((lesson) => ({
+        params: { course: course.id, lesson: lessonSlug(lesson) },
+        props: { course, lesson },
+      })),
+    ),
+  );
+  return pages.flat();
+}
+
+const { course, lesson } = Astro.props;
+---
+
+{/* Lessons have no English version: the switch leads to the course summary. */}
+<Base
+  title={`${lesson.data.title} · ${course.data.title.pt}`}
+  description={lesson.data.summary}
+  alternate={pathFor('courses', 'en', course.id)}
+>
+  <LessonView course={course} lesson={lesson} />
+</Base>
